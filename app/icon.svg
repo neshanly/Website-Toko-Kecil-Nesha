@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5B8D0"/>
+      <stop offset="52%" stop-color="#C8B4ED"/>
+      <stop offset="100%" stop-color="#A9CFF5"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="26" y1="30" x2="102" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE49B"/>
+      <stop offset="100%" stop-color="#F5B8D0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="34" fill="url(#bgGrad)" stroke="#A77B68" stroke-width="4.5"/>
+  <rect x="14" y="14" width="100" height="100" rx="28" stroke="#FFF9FC" stroke-width="2.5" stroke-opacity="0.7"/>
+  <path d="M27 28l2.5 5.5 5.5 2.5-5.5 2.5L27 44l-2.5-5.5L19 36l5.5-2.5L27 28Z" fill="#FFE49B" stroke="#A77B68" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="31" r="4" fill="#FFF9FC"/>
+  <rect x="31" y="54" width="66" height="44" rx="14" fill="#FFF9FC" stroke="#4A332A" stroke-width="4"/>
+  <path d="M25 50c0-8 6-14 14-14h50c8 0 14 6 14 14v4c0 4.5-3.8 8-8.5 8-3.2 0-5.8-1.6-7.2-4-1.4 2.4-4 4-7.3 4s-5.9-1.6-7.3-4c-1.4 2.4-4 4-7.2 4-3.3 0-5.9-1.6-7.3-4-1.4 2.4-4 4-7.2 4-3.3 0-5.9-1.6-7.3-4-1.4 2.4-4 4-7.2 4-4.7 0-8.5-3.5-8.5-8v-4Z" fill="url(#roofGrad)" stroke="#4A332A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 89s-13-8.2-13-16.5c0-4.4 3.5-7.8 7.8-7.8 2.4 0 4.5 1.1 5.2 2.9.7-1.8 2.8-2.9 5.2-2.9 4.3 0 7.8 3.4 7.8 7.8C77 80.8 64 89 64 89Z" fill="#F5B8D0" stroke="#4A332A" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="57.5" cy="70.5" r="2" fill="#FFF9FC"/>
+</svg>

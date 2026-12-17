@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>toko kecil nesha ♡ — UI Preview</title>
+    <link rel="icon" type="image/svg+xml" href="public/images/nesha-logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://db.onlinewebfonts.com/c/182b97a2af5abc03e28a638677d667c4?family=Roca+Two+Bold" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --pink: #F5B8D0;
+            --lav: #C8B4ED;
+            --blue: #A9CFF5;
+            --yellow: #FFE49B;
+            --brown: #A77B68;
+            --brown-deep: #8A604E;
+            --ink: #4A332A;
+            --muted: #7C6358;
+            --bg: #FFF9FC;
+            --surface: #FFFFFF;
+            --font-display: 'Roca Two', 'Roca Two Bold', 'Fredoka', sans-serif;
+            --font-body: 'Roca Two', 'Roca Two Bold', 'Nunito', sans-serif;
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        :is(a, button, input, select):focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        /* Navigation */
+        .nav {
+            height: 78px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 249, 252, 0.86);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1.5px solid rgba(245, 184, 208, 0.55);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font: 600 22px var(--font-display);
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .brandLogo {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 3px 6px rgba(167, 123, 104, 0.22));
+            transition: transform .25s var(--spring);
+        }
+
+        .brand:hover .brandLogo {
+            transform: rotate(-6deg) scale(1.06);
+        }
+
+        .brand span {
+            color: var(--brown);
+        }
+
+        .nav nav {
+            display: flex;
+            gap: 28px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .nav nav a {
+            position: relative;
+            padding: 4px 2px;
+            transition: color .2s ease;
+        }
+
+        .nav nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--pink), var(--lav));
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform .22s ease;
+        }
+
+        .nav nav a:hover,
+        .nav nav a.activeNav {
+            color: var(--ink);
+        }
+
+        .nav nav a:hover::after,
+        .nav nav a.activeNav::after {
+            transform: scaleX(1);
+        }
+
+        .mobileTabs {
+            display: none;
+            gap: 8px;
+            padding: 10px 14px;
+            background: rgba(255, 249, 252, 0.94);
+            border-bottom: 1.5px solid rgba(245, 184, 208, 0.5);
+            overflow-x: auto;
+            justify-content: center;
+        }
+
+        .mobileTabs button {
+            border: 1.5px solid rgba(167, 123, 104, 0.32);
+            background: var(--surface);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mobileTabs button.active {
+            background: linear-gradient(135deg, var(--pink), var(--lav));
+            color: var(--ink);
+            border-color: var(--brown);
+            font-weight: 800;
+        }
+
+        .viewHidden {
+            display: none !important;
+        }
+
+        /* Tactile Buttons */
+        .cartlink,
+        .primary,
+        .tabs button,
+        .foot button,
+        .checkout button,
+        .cartrow button {
+            position: relative;
+            overflow: hidden;
+            transition: transform .22s var(--spring), box-shadow .22s ease, background .22s ease, border-color .22s ease, color .22s ease;
+        }
+
+        .cartlink {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--yellow) 0%, #FFF3CE 100%);
+            color: var(--ink);
+            border: 1.5px solid var(--brown);
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 3px 0 var(--brown), 0 8px 18px rgba(167, 123, 104, 0.14);
+        }
+
+        .cartlink b {
+            display: inline-grid;
+            place-items: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: var(--pink);
+            border: 1px solid var(--brown);
+            color: var(--ink);
+            font-size: 11px;
+            transition: transform .22s var(--spring);
+        }
+
+        .cartlink:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
+            box-shadow: 0 5px 0 var(--brown), 0 12px 24px rgba(245, 184, 208, 0.45);
+        }
+
+        .cartlink:hover b {
+            transform: scale(1.1) rotate(-6deg);
+        }
+
+        .cartlink:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 var(--brown);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 78px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 510px;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 228, 155, 0.55) 0%, transparent 42%),
+                radial-gradient(circle at 86% 24%, rgba(169, 207, 245, 0.55) 0%, transparent 45%),
+                linear-gradient(125deg, rgba(245, 184, 208, 0.35) 0%, rgba(200, 180, 237, 0.32) 54%, rgba(169, 207, 245, 0.35) 100%),
+                var(--bg);
+            border-bottom: 1.5px solid rgba(167, 123, 104, 0.14);
+            overflow: hidden;
+        }
+
+        .heroText {
+            max-width: 550px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--yellow);
+            color: var(--ink);
+            border: 1px solid rgba(167, 123, 104, 0.38);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 rgba(167, 123, 104, 0.28);
+        }
+
+        .hero h1 {
+            font: 600 clamp(42px, 5.8vw, 70px)/1.08 var(--font-display);
+            margin: 20px 0 18px;
+            color: var(--ink);
+            letter-spacing: -0.015em;
+        }
+
+        .hero h1 em {
+            color: var(--brown);
+            font-style: normal;
+            text-decoration: underline wavy var(--pink);
+            text-decoration-thickness: 3.5px;
+            text-underline-offset: 8px;
+        }
+
+        .hero p,
+        .desc {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 15.5px;
+            font-weight: 600;
+        }
+
+        /* Primary Hero CTA */
+        .primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--lav) 100%);
+            color: var(--ink);
+            border: 1.5px solid var(--brown);
+            border-radius: 999px;
+            padding: 14px 26px;
+            margin-top: 16px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 4px 0 var(--brown), 0 12px 26px rgba(167, 123, 104, 0.22);
+        }
+
+        .primary::after,
+        .checkout button::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+            transform: translateX(-120%);
+            transition: transform .55s ease;
+        }
+
+        .primary:hover::after,
+        .checkout button:hover::after {
+            transform: translateX(120%);
+        }
+
+        .primary .arrow {
+            display: inline-block;
+            transition: transform .22s var(--spring);
+        }
+
+        .primary:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 55%, var(--lav) 100%);
+            box-shadow: 0 6px 0 var(--brown), 0 16px 32px rgba(200, 180, 237, 0.48);
+        }
+
+        .primary:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--brown);
+        }
+
+        /* Hero Art */
+        .heroArt {
+            width: 310px;
+            height: 310px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .blob {
+            width: 268px;
+            height: 268px;
+            border-radius: 44% 56% 63% 37% / 43% 39% 61% 57%;
+            background: linear-gradient(145deg, var(--pink) 0%, var(--lav) 54%, var(--blue) 100%);
+            border: 2.5px solid rgba(255, 249, 252, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: 0 22px 55px rgba(167, 123, 104, 0.25), inset 0 0 0 7px rgba(255, 228, 155, 0.38);
+            transform: rotate(-5deg);
+            color: var(--ink);
+            animation: floatBlob 6s ease-in-out infinite;
+        }
+
+        .heroLogoIcon {
+            width: 82px;
+            height: 82px;
+            filter: drop-shadow(0 6px 14px rgba(74, 51, 42, 0.16));
+        }
+
+        .blob strong {
+            font: 600 34px var(--font-display);
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        .blob small {
+            margin-top: 6px;
+            background: var(--yellow);
+            color: var(--ink);
+            border: 1px solid rgba(167, 123, 104, 0.4);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .spark {
+            position: absolute;
+            font-style: normal;
+            text-shadow: 0 4px 12px rgba(167, 123, 104, 0.22);
+        }
+
+        .s1 {
+            top: 10px;
+            right: 16px;
+            color: var(--brown);
+            font-size: 36px;
+        }
+
+        .s2 {
+            bottom: 14px;
+            left: 10px;
+            color: var(--yellow);
+            -webkit-text-stroke: 1px var(--brown);
+            font-size: 38px;
+        }
+
+        .s3 {
+            top: 56px;
+            left: 2px;
+            color: var(--blue);
+            -webkit-text-stroke: 1px var(--brown);
+            font-size: 24px;
+        }
+
+        @keyframes floatBlob {
+
+            0%,
+            100% {
+                transform: rotate(-6deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(-3deg) translateY(-8px);
+            }
+        }
+
+        /* Intro Profile Card */
+        .introSection {
+            padding: 56px 9% 18px;
+        }
+
+        .introCard {
+            max-width: 1020px;
+            margin: auto;
+            background: var(--surface);
+            border: 1.5px solid rgba(167, 123, 104, 0.28);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 18px 42px rgba(167, 123, 104, 0.12);
+        }
+
+        .introBanner {
+            width: 100%;
+            aspect-ratio: 3 / 1;
+            max-height: 260px;
+            position: relative;
+            background: linear-gradient(135deg, var(--pink), var(--lav), var(--blue));
+            overflow: hidden;
+        }
+
+        .introBanner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .introBody {
+            padding: 0 30px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .introAvatarWrap {
+            width: 148px;
+            height: 148px;
+            margin-top: -74px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 12px 22px rgba(74, 51, 42, 0.22));
+            transition: transform .28s var(--spring);
+        }
+
+        .introAvatarWrap:hover {
+            transform: scale(1.04) rotate(-2deg);
+        }
+
+        .introAvatarWrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .introTitle {
+            font: 600 clamp(24px, 3vw, 32px) var(--font-display);
+            margin: 10px 0 6px;
+            color: var(--ink);
+        }
+
+        .introSub {
+            max-width: 620px;
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .trustBadges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .trustPill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(167, 123, 104, 0.35);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--ink);
+            box-shadow: 0 2.5px 0 rgba(167, 123, 104, 0.25);
+            transition: transform .22s var(--spring), box-shadow .22s ease;
+        }
+
+        .trustPill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 0 rgba(167, 123, 104, 0.35);
+        }
+
+        .trustPill.p1 {
+            background: rgba(245, 184, 208, 0.52);
+        }
+
+        .trustPill.p2 {
+            background: rgba(255, 228, 155, 0.68);
+        }
+
+        .trustPill.p3 {
+            background: rgba(169, 207, 245, 0.52);
+        }
+
+        .trustPill.p4 {
+            background: rgba(200, 180, 237, 0.52);
+        }
+
+        .trustPill.p5 {
+            background: rgba(245, 184, 208, 0.45);
+        }
+
+        .trustPill.p6 {
+            background: var(--yellow);
+            border-color: var(--brown);
+        }
+
+        /* Sections */
+        .section {
+            padding: 78px 9%;
+        }
+
+        .head {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .head h2 {
+            font: 600 clamp(28px, 4vw, 40px) var(--font-display);
+            margin: 14px 0 8px;
+            color: var(--ink);
+        }
+
+        .head p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 600;
+        }
+
+        /* Service Cards */
+        .services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .service {
+            border: 1.5px solid rgba(167, 123, 104, 0.35);
+            text-align: left;
+            border-radius: 26px;
+            padding: 32px;
+            min-height: 260px;
+            color: var(--ink);
+            box-shadow: 0 5px 0 rgba(167, 123, 104, 0.25), 0 14px 32px rgba(167, 123, 104, 0.1);
+            transition: transform .25s var(--spring), box-shadow .25s ease, border-color .25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+            border-color: var(--brown);
+            box-shadow: 0 8px 0 var(--brown), 0 22px 44px rgba(167, 123, 104, 0.18);
+        }
+
+        .service:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 0 var(--brown);
+        }
+
+        .pink {
+            background: linear-gradient(135deg, rgba(245, 184, 208, 0.62) 0%, rgba(255, 249, 252, 0.92) 55%, rgba(255, 228, 155, 0.55) 100%);
+        }
+
+        .blue {
+            background: linear-gradient(135deg, rgba(169, 207, 245, 0.62) 0%, rgba(255, 249, 252, 0.92) 55%, rgba(200, 180, 237, 0.55) 100%);
+        }
+
+        .ico {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1.5px solid var(--brown);
+            box-shadow: 0 3px 0 rgba(167, 123, 104, 0.3);
+            font-size: 22px;
+            color: var(--brown);
+            margin-bottom: 18px;
+        }
+
+        .service small {
+            font-size: 10.5px;
+            letter-spacing: 1.4px;
+            font-weight: 800;
+            color: var(--brown);
+        }
+
+        .service h3 {
+            font: 600 28px var(--font-display);
+            margin: 10px 0;
+            color: var(--ink);
+        }
+
+        .service p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+            margin: 0 0 22px;
+            font-weight: 600;
+        }
+
+        .service b {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1.5px solid var(--brown);
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--brown);
+            transition: background .2s ease, transform .22s var(--spring);
+        }
+
+        .service.pink:hover b {
+            background: var(--pink);
+            transform: translateX(3px);
+        }
+
+        .service.blue:hover b {
+            background: var(--blue);
+            transform: translateX(3px);
+        }
+
+        /* Catalog */
+        .catalog {
+            background: var(--bg);
+            border-top: 1.5px solid rgba(167, 123, 104, 0.14);
+            border-bottom: 1.5px solid rgba(167, 123, 104, 0.14);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tabs button {
+            border: 1.5px solid rgba(167, 123, 104, 0.35);
+            background: var(--bg);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 2px 0 rgba(167, 123, 104, 0.18);
+        }
+
+        .tabs button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 228, 155, 0.5);
+            border-color: var(--brown);
+            color: var(--ink);
+            box-shadow: 0 4px 0 rgba(167, 123, 104, 0.28);
+        }
+
+        .tabs button.active {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--lav) 100%);
+            color: var(--ink);
+            border-color: var(--brown);
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--brown), 0 8px 18px rgba(200, 180, 237, 0.35);
+        }
+
+        .tabs button:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 var(--brown);
+        }
+
+        .tools {
+            display: flex;
+            gap: 12px;
+            max-width: 720px;
+            margin: 26px auto 30px;
+        }
+
+        .tools input,
+        .tools select {
+            border: 1.5px solid rgba(167, 123, 104, 0.3);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-weight: 700;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .tools input:focus,
+        .tools select:focus {
+            outline: none;
+            border-color: var(--brown);
+            box-shadow: 0 0 0 4px rgba(245, 184, 208, 0.35);
+        }
+
+        .tools input {
+            flex: 1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product {
+            border: 1.5px solid rgba(167, 123, 104, 0.22);
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            transition: transform .24s var(--spring), box-shadow .24s ease, border-color .24s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            border-color: var(--brown);
+            box-shadow: 0 16px 34px rgba(167, 123, 104, 0.14);
+        }
+
+        .art {
+            height: 142px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--pink);
+            border-bottom: 1.5px solid rgba(167, 123, 104, 0.18);
+        }
+
+        .art::before {
+            content: "✦";
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 2px 6px rgba(167, 123, 104, 0.25);
+            pointer-events: none;
+        }
+
+        .art::after {
+            content: "♡";
+            position: absolute;
+            top: 13px;
+            right: 16px;
+            font-size: 15px;
+            color: rgba(167, 123, 104, 0.45);
+            pointer-events: none;
+        }
+
+        .art.task {
+            background: var(--blue);
+        }
+
+        .logoBadge {
+            position: relative;
+            z-index: 1;
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: var(--surface);
+            border: 2px solid rgba(255, 249, 252, 0.95);
+            box-shadow: 0 10px 24px rgba(74, 51, 42, 0.16), 0 0 0 1.5px rgba(167, 123, 104, 0.25);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            transition: transform .25s var(--spring);
+        }
+
+        .product:hover .logoBadge {
+            transform: scale(1.07) rotate(-3deg);
+        }
+
+        .logoBadge svg,
+        .logoBadge img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .art small {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(255, 249, 252, 0.92);
+            border: 1px solid rgba(167, 123, 104, 0.28);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font: 700 10.5px var(--font-body);
+            color: var(--ink);
+        }
+
+        .body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .tag {
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            color: var(--brown);
+            font-weight: 800;
+        }
+
+        .body h3 {
+            font: 600 20px var(--font-display);
+            margin: 8px 0;
+            color: var(--ink);
+        }
+
+        .body p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            min-height: 44px;
+            margin: 0 0 12px;
+            font-weight: 600;
+        }
+
+        .variantWrap {
+            margin-bottom: 6px;
+        }
+
+        .variantSelect {
+            width: 100%;
+            border: 1.5px solid rgba(167, 123, 104, 0.32);
+            border-radius: 12px;
+            padding: 9px 11px;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .variantSelect:focus {
+            outline: none;
+            border-color: var(--brown);
+            box-shadow: 0 0 0 3px rgba(245, 184, 208, 0.4);
+        }
+
+        .foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 14px;
+        }
+
+        .foot strong {
+            font-size: 12.5px;
+            color: var(--brown-deep);
+            font-weight: 800;
+        }
+
+        /* Add-to-cart button */
+        .foot button {
+            border: 1.5px solid var(--brown);
+            background: var(--yellow);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2.5px 0 var(--brown);
+            white-space: nowrap;
+        }
+
+        .foot button:hover {
+            transform: translateY(-2px);
+            background: var(--pink);
+            box-shadow: 0 4px 0 var(--brown), 0 8px 16px rgba(245, 184, 208, 0.45);
+        }
+
+        .foot button:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1px 0 var(--brown);
+        }
+
+        /* Cart */
+        .cart {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(200, 180, 237, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(169, 207, 245, 0.28) 0%, transparent 45%),
+                rgba(245, 184, 208, 0.14);
+        }
+
+        .cartbox {
+            max-width: 900px;
+            margin: auto;
+            background: var(--surface);
+            border: 1.5px solid rgba(167, 123, 104, 0.28);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 16px 40px rgba(167, 123, 104, 0.1);
+        }
+
+        .cartrow {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px dashed rgba(167, 123, 104, 0.28);
+        }
+
+        .cartrow div {
+            flex: 1;
+        }
+
+        .cartrow small {
+            display: block;
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cartrow button {
+            border: 1.5px solid var(--brown);
+            background: rgba(245, 184, 208, 0.45);
+            color: var(--ink);
+            border-radius: 12px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            box-shadow: 0 2px 0 var(--brown);
+        }
+
+        .cartrow button:hover {
+            transform: translateY(-2px);
+            background: var(--pink);
+            box-shadow: 0 3.5px 0 var(--brown);
+        }
+
+        .cartrow button:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 var(--brown);
+        }
+
+        .checkout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            border-top: 1.5px solid rgba(167, 123, 104, 0.2);
+            margin-top: 20px;
+            padding-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .total {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .total b {
+            font-size: 20px;
+            color: var(--ink);
+        }
+
+        /* Checkout CTA Button */
+        .checkout button {
+            border: 1.5px solid #6E4A3B;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--brown) 0%, var(--brown-deep) 100%);
+            color: var(--bg);
+            padding: 13px 24px;
+            font-weight: 800;
+            font-size: 13.5px;
+            box-shadow: 0 4px 0 #6E4A3B, 0 10px 22px rgba(167, 123, 104, 0.28);
+        }
+
+        .checkout button:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #B58773 0%, var(--brown) 100%);
+            box-shadow: 0 6px 0 #6E4A3B, 0 14px 28px rgba(255, 228, 155, 0.55);
+        }
+
+        .checkout button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6E4A3B;
+        }
+
+        /* How to order */
+        .how {
+            background: var(--bg);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1020px;
+            margin: auto;
+        }
+
+        .steps div {
+            padding: 26px;
+            border-radius: 22px;
+            border: 1.5px solid rgba(167, 123, 104, 0.24);
+            box-shadow: 0 8px 22px rgba(167, 123, 104, 0.06);
+            transition: transform .24s var(--spring), box-shadow .24s ease;
+        }
+
+        .steps div:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(167, 123, 104, 0.12);
+        }
+
+        .stepTop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stepIcon {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            background: var(--bg);
+            border: 1.5px solid rgba(167, 123, 104, 0.35);
+            box-shadow: 0 3px 0 rgba(167, 123, 104, 0.24);
+            display: grid;
+            place-items: center;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+
+        .stepIcon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .steps div:nth-child(1) {
+            background: rgba(245, 184, 208, 0.32);
+        }
+
+        .steps div:nth-child(2) {
+            background: rgba(255, 228, 155, 0.42);
+        }
+
+        .steps div:nth-child(3) {
+            background: rgba(169, 207, 245, 0.34);
+        }
+
+        .steps div:nth-child(4) {
+            background: rgba(200, 180, 237, 0.36);
+        }
+
+        .steps b {
+            color: var(--brown);
+            font: 600 30px var(--font-display);
+        }
+
+        .steps h3 {
+            font: 600 20px var(--font-display);
+            margin: 10px 0 8px;
+        }
+
+        .steps p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(245, 184, 208, 0.32) 0%, rgba(200, 180, 237, 0.32) 55%, rgba(169, 207, 245, 0.32) 100%);
+            border-top: 1.5px solid rgba(167, 123, 104, 0.2);
+            padding: 36px 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .social a {
+            background: var(--bg);
+            border: 1.5px solid var(--brown);
+            padding: 9px 15px;
+            border-radius: 999px;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 800;
+            box-shadow: 0 2.5px 0 var(--brown);
+            transition: transform .22s var(--spring), box-shadow .22s ease, background .22s ease;
+        }
+
+        .social a:hover {
+            transform: translateY(-2px);
+            background: var(--yellow);
+            box-shadow: 0 4px 0 var(--brown);
+        }
+
+        .notice {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--bg);
+            border: 1.5px solid var(--yellow);
+            padding: 13px 22px;
+            border-radius: 999px;
+            z-index: 20;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(74, 51, 42, 0.28);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .blob {
+                animation: none;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                padding: 62px 7%;
+                gap: 28px;
+            }
+
+            .section {
+                padding: 70px 7%;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .nav {
+                padding: 0 18px;
+            }
+
+            .nav nav {
+                display: none;
+            }
+
+            .mobileTabs {
+                display: flex;
+            }
+
+            .hero {
+                padding: 52px 6%;
+                min-height: unset;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .heroText {
+                max-width: 100%;
+            }
+
+            .heroArt {
+                width: 240px;
+                height: 240px;
+            }
+
+            .blob {
+                width: 194px;
+                height: 194px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 58px 6%;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav {
+                height: 70px;
+                padding: 0 14px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .cartlink {
+                padding: 8px 12px;
+                font-size: 12.5px;
+            }
+
+            .hero {
+                padding: 42px 5%;
+            }
+
+            .heroArt {
+                width: 210px;
+                height: 210px;
+            }
+
+            .blob {
+                width: 175px;
+                height: 175px;
+            }
+
+            .introSection {
+                padding: 40px 5% 10px;
+            }
+
+            .introBody {
+                padding: 0 18px 24px;
+            }
+
+            .introAvatarWrap {
+                width: 120px;
+                height: 120px;
+                margin-top: -60px;
+            }
+
+            .trustPill {
+                font-size: 11.5px;
+                padding: 7px 12px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools {
+                flex-direction: column;
+            }
+
+            .tools select {
+                padding: 13px 14px;
+                width: 100%;
+            }
+
+            .checkout {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .checkout button {
+                width: 100%;
+                text-align: center;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cartrow {
+                flex-wrap: wrap;
+            }
+
+            .cartrow>div {
+                min-width: 55%;
+            }
+        }
+
+        /* Recap History & PDF Export */
+        .recapSection {
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(200, 180, 237, 0.16) 100%);
+        }
+
+        .recapBox {
+            max-width: 1000px;
+            margin: auto;
+            background: var(--surface);
+            border: 1.5px solid rgba(167, 123, 104, 0.28);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 16px 40px rgba(167, 123, 104, 0.08);
+        }
+
+        .recapControls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 14px;
+            border-radius: 18px;
+            background: var(--bg);
+            border: 1.5px solid rgba(167, 123, 104, 0.22);
+        }
+
+        .periodBtns {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .periodBtns button {
+            border: 1.5px solid rgba(167, 123, 104, 0.32);
+            background: var(--surface);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 2px 0 rgba(167, 123, 104, 0.16);
+            transition: transform .2s var(--spring), background .2s ease;
+        }
+
+        .periodBtns button:hover {
+            transform: translateY(-1.5px);
+            border-color: var(--brown);
+            color: var(--ink);
+        }
+
+        .periodBtns button.active {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--lav) 100%);
+            color: var(--ink);
+            border-color: var(--brown);
+            font-weight: 800;
+            box-shadow: 0 2.5px 0 var(--brown);
+        }
+
+        .periodInput {
+            border: 1.5px solid rgba(167, 123, 104, 0.32);
+            border-radius: 12px;
+            padding: 8px 12px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .pdfBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid #6E4A3B;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 100%);
+            color: var(--ink);
+            padding: 10px 18px;
+            font-size: 12.5px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--brown);
+            transition: transform .22s var(--spring), box-shadow .22s ease;
+        }
+
+        .pdfBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 var(--brown);
+        }
+
+        .pdfBtn:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 var(--brown);
+        }
+
+        .navActions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menuBtn {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            border: 1.5px solid var(--brown);
+            background: var(--bg);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--brown);
+            transition: transform .22s var(--spring), background .2s ease, box-shadow .2s ease;
+        }
+
+        .menuBtn:hover {
+            transform: translateY(-2px);
+            background: var(--pink);
+            box-shadow: 0 4.5px 0 var(--brown);
+        }
+
+        .menuBtn:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 var(--brown);
+        }
+
+        .drawerOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 51, 42, 0.25);
+            backdrop-filter: blur(4px);
+            z-index: 40;
+            display: none;
+            justify-content: flex-end;
+            padding: 16px;
+        }
+
+        .drawerOverlay.open {
+            display: flex;
+        }
+
+        .featureDrawer {
+            width: min(355px, 92vw);
+            background: var(--bg);
+            border: 2px solid var(--brown);
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 24px 56px rgba(74, 51, 42, 0.24), 0 6px 0 rgba(167, 123, 104, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: fit-content;
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+        }
+
+        .drawerHead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 2px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(245, 184, 208, 0.45), rgba(200, 180, 237, 0.4), rgba(169, 207, 245, 0.42));
+            border: 1.5px solid rgba(167, 123, 104, 0.25);
+        }
+
+        .drawerBrand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .drawerBrand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+        }
+
+        .drawerHead b {
+            display: block;
+            font: 600 17px var(--font-display);
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .drawerHead small {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .drawerClose {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            border: 1.5px solid var(--brown);
+            background: var(--surface);
+            color: var(--ink);
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 2px 0 var(--brown);
+            flex-shrink: 0;
+            transition: transform .2s var(--spring), background .2s ease;
+        }
+
+        .drawerClose:hover {
+            transform: scale(1.06);
+            background: var(--yellow);
+        }
+
+        .drawerItem {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 18px;
+            border: 1.5px solid rgba(167, 123, 104, 0.24);
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 3px 0 rgba(167, 123, 104, 0.14);
+            transition: transform .2s var(--spring), background .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .drawerItem:hover {
+            transform: translateY(-2px);
+            background: #FFFFFF;
+            border-color: var(--brown);
+            box-shadow: 0 5px 0 rgba(167, 123, 104, 0.28);
+        }
+
+        .drawerItem:active {
+            transform: translateY(1px);
+            box-shadow: 0 1.5px 0 rgba(167, 123, 104, 0.25);
+        }
+
+        .drawerIcon {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1.5px solid rgba(167, 123, 104, 0.35);
+            display: grid;
+            place-items: center;
+            padding: 7px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 0 rgba(167, 123, 104, 0.2);
+        }
+
+        .drawerIcon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .drawerIcon.pink {
+            background: rgba(245, 184, 208, 0.52);
+        }
+
+        .drawerIcon.lav {
+            background: rgba(200, 180, 237, 0.52);
+        }
+
+        .drawerIcon.yellow {
+            background: rgba(255, 228, 155, 0.72);
+        }
+
+        .drawerIcon.blue {
+            background: rgba(169, 207, 245, 0.54);
+        }
+
+        .drawerText {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .drawerText strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .drawerText span {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .drawerArrow {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            background: var(--bg);
+            border: 1px solid rgba(167, 123, 104, 0.25);
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--brown);
+            flex-shrink: 0;
+        }
+
+        .drawerDivider {
+            height: 1px;
+            margin: 2px 4px;
+            border-top: 1.5px dashed rgba(167, 123, 104, 0.28);
+        }
+
+        .drawerItem.adminLock {
+            background: linear-gradient(135deg, rgba(255, 228, 155, 0.65), rgba(245, 184, 208, 0.42), rgba(200, 180, 237, 0.45));
+            border-color: var(--brown);
+            box-shadow: 0 3.5px 0 var(--brown);
+        }
+
+        .drawerItem.adminLock:hover {
+            box-shadow: 0 5px 0 var(--brown);
+        }
+
+        .adminLoginCard {
+            max-width: 420px;
+            margin: auto;
+            background: var(--surface);
+            border: 1.5px solid rgba(167, 123, 104, 0.28);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 16px 36px rgba(167, 123, 104, 0.1);
+        }
+
+        .adminLoginCard h3 {
+            font: 600 26px var(--font-display);
+            margin: 8px 0;
+        }
+
+        .adminLoginCard label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin: 14px 0;
+        }
+
+        .adminLoginCard input {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            border: 1.5px solid rgba(167, 123, 104, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            background: var(--bg);
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .exportGroup {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .excelBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid #4A332A;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #A9CFF5 0%, #C8B4ED 100%);
+            color: var(--ink);
+            padding: 10px 18px;
+            font-size: 12.5px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--brown);
+            transition: transform .22s var(--spring), box-shadow .22s ease;
+        }
+
+        .excelBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 var(--brown);
+        }
+
+        .excelBtn:active {
+            transform: translateY(1.5px);
+            box-shadow: 0 1.5px 0 var(--brown);
+        }
+
+        .typeBadge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1px solid rgba(167, 123, 104, 0.3);
+        }
+
+        .typeBadge.app {
+            background: rgba(245, 184, 208, 0.55);
+            color: var(--ink);
+        }
+
+        .typeBadge.joki {
+            background: rgba(169, 207, 245, 0.55);
+            color: var(--ink);
+        }
+
+        .typeBadge.mix {
+            background: rgba(255, 228, 155, 0.75);
+            color: var(--ink);
+        }
+
+        .recapStats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .recapStats div {
+            border: 1.5px solid rgba(167, 123, 104, 0.22);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .recapStats div:nth-child(1) {
+            background: rgba(245, 184, 208, 0.28);
+        }
+
+        .recapStats div:nth-child(2) {
+            background: rgba(200, 180, 237, 0.34);
+        }
+
+        .recapStats div:nth-child(3) {
+            background: rgba(169, 207, 245, 0.34);
+        }
+
+        .recapStats div:nth-child(4) {
+            background: rgba(255, 228, 155, 0.44);
+        }
+
+        .recapStats small {
+            display: block;
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .recapStats b {
+            display: block;
+            margin-top: 6px;
+            font-size: 18px;
+            color: var(--ink);
+        }
+
+        .tableWrap {
+            overflow-x: auto;
+        }
+
+        .recapTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        .recapTable th,
+        .recapTable td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(167, 123, 104, 0.16);
+            white-space: nowrap;
+        }
+
+        .recapTable th {
+            color: var(--brown);
+            font-weight: 800;
+        }
+
+        .recapTable td select {
+            border: 1.5px solid rgba(167, 123, 104, 0.3);
+            border-radius: 10px;
+            padding: 6px 8px;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .printOnlyHeader {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .recapStats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+
+            .nav,
+            .hero,
+            .introSection,
+            #layanan,
+            #katalog,
+            #keranjang,
+            #cara,
+            footer,
+            .recapControls,
+            .head,
+            .notice {
+                display: none !important;
+            }
+
+            .recapSection {
+                padding: 0 !important;
+                background: #FFFFFF !important;
+            }
+
+            .recapBox {
+                box-shadow: none !important;
+                border: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+
+            .printOnlyHeader {
+                display: block !important;
+                margin-bottom: 14px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #A77B68;
+            }
+
+            .printOnlyHeader h2 {
+                margin: 0 0 4px;
+                font: 700 22px var(--font-display);
+            }
+
+            .printOnlyHeader p {
+                margin: 0;
+                font-size: 12px;
+                color: #555;
+            }
+
+            .recapTable td select {
+                border: 0 !important;
+                appearance: none;
+                padding: 0 !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <a class="brand" href="#" onclick="event.preventDefault(); setView('home');">
+            <img class="brandLogo" src="public/images/nesha-logo.svg" alt="Logo toko kecil nesha">
+            toko kecil nesha <span>♡</span>
+        </a>
+        <nav>
+            <a href="#layanan" id="nav-home" class="activeNav"
+                onclick="event.preventDefault(); setView('home');">Layanan</a>
+            <a href="#katalog" id="nav-katalog" onclick="event.preventDefault(); setView('katalog');">Katalog</a>
+            <a href="#cara" onclick="event.preventDefault(); setView('home', 'cara');">Cara Order</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+        <div class="navActions">
+            <button type="button" class="cartlink" onclick="setView('keranjang')">♧ Keranjang <b
+                    id="count">0</b></button>
+            <button type="button" class="menuBtn" aria-label="Menu fitur website"
+                onclick="toggleDrawer(true)">☰</button>
+        </div>
+    </header>
+    <div class="mobileTabs">
+        <button type="button" id="m-home" class="active" onclick="setView('home')">Layanan</button>
+        <button type="button" id="m-katalog" onclick="setView('katalog')">Katalog</button>
+        <button type="button" id="m-keranjang" onclick="setView('keranjang')">Keranjang</button>
+    </div>
+    <div id="featureDrawerOverlay" class="drawerOverlay" onclick="if(event.target===this) toggleDrawer(false)">
+        <div class="featureDrawer">
+            <div class="drawerHead">
+                <div class="drawerBrand">
+                    <img src="public/images/nesha-logo.svg" alt="Logo toko kecil nesha">
+                    <div>
+                        <b>Menu Nesha ♡</b>
+                        <small>pilih fitur yang kamu butuhkan</small>
+                    </div>
+                </div>
+                <button type="button" class="drawerClose" aria-label="Tutup menu"
+                    onclick="toggleDrawer(false)">✕</button>
+            </div>
+            <button type="button" class="drawerItem" onclick="setView('home'); toggleDrawer(false);">
+                <span class="drawerIcon pink" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A332A" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z"
+                            fill="#FFF9FC" />
+                    </svg>
+                </span>
+                <div class="drawerText"><strong>Layanan &amp; Perkenalan</strong><span>Beranda &amp; profil toko kecil
+                        nesha</span></div>
+                <span class="drawerArrow">→</span>
+            </button>
+            <button type="button" class="drawerItem" onclick="setView('katalog'); toggleDrawer(false);">
+                <span class="drawerIcon lav" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A332A" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M6 8h12l-1 12H7L6 8Z" fill="#FFF9FC" />
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                    </svg>
+                </span>
+                <div class="drawerText"><strong>Katalog Harga</strong><span>Aplikasi premium &amp; joki tugas</span>
+                </div>
+                <span class="drawerArrow">→</span>
+            </button>
+            <button type="button" class="drawerItem" onclick="setView('keranjang'); toggleDrawer(false);">
+                <span class="drawerIcon yellow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A332A" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="9" cy="19" r="1.5" fill="#4A332A" />
+                        <circle cx="17" cy="19" r="1.5" fill="#4A332A" />
+                        <path d="M3 5h2l2.2 9.5h10.3L20 8H7" />
+                    </svg>
+                </span>
+                <div class="drawerText"><strong>Keranjang Belanja</strong><span>Cek pilihan &amp; pesan via
+                        WhatsApp</span></div>
+                <span class="drawerArrow">→</span>
+            </button>
+            <button type="button" class="drawerItem" onclick="setView('home', 'cara'); toggleDrawer(false);">
+                <span class="drawerIcon blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A332A" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="5" y="4" width="14" height="16" rx="3" fill="#FFF9FC" />
+                        <path d="M9 9h6M9 13h6M9 17h4" />
+                    </svg>
+                </span>
+                <div class="drawerText"><strong>Cara Order &amp; Pembayaran</strong><span>E-Wallet, SeaBank, BCA &amp;
+                        garansi</span></div>
+                <span class="drawerArrow">→</span>
+            </button>
+            <a class="drawerItem" href="#kontak" onclick="toggleDrawer(false);">
+                <span class="drawerIcon pink" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A332A" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M4 11.5c0-4 3.6-7 8-7s8 3 8 7-3.6 7-8 7c-1.3 0-2.6-.3-3.7-.8L4 19l1.2-3.2C4.4 14.6 4 13.1 4 11.5Z"
+                            fill="#FFF9FC" />
+                        <path
+                            d="M12 14.2s-2.8-1.8-2.8-3.5c0-.9.7-1.6 1.6-1.6.5 0 1 .2 1.2.7.2-.5.7-.7 1.2-.7.9 0 1.6.7 1.6 1.6 0 1.7-2.8 3.5-2.8 3.5Z"
+                            fill="#F5B8D0" stroke="none" />
+                    </svg>
+                </span>
+                <div class="drawerText"><strong>Kontak &amp; Sosial Media</strong><span>X @dewleit, Padlet &amp;
+                        WhatsApp</span></div>
+                <span class="drawerArrow">→</span>
+            </a>
+            <div class="drawerDivider"></div>
+            <button type="button" class="drawerItem adminLock" onclick="setView('rekap'); toggleDrawer(false);">
+                <span class="drawerIcon yellow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A332A" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="5" y="11" width="14" height="9" rx="3" fill="#FFF9FC" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                </span>
+                <div class="drawerText"><strong>Admin Nesha</strong><span>Privasi terkunci · Rekap &amp; Export</span>
+                </div>
+                <span class="drawerArrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#4A332A" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="heroText">
+            <span class="eyebrow">✦ YOUR LITTLE DIGITAL STORE</span>
+            <h1>Little things,<br><em>lovely solutions.</em></h1>
+            <p>Temukan aplikasi premium dan layanan kreatif untuk membantu kebutuhan digitalmu.</p>
+            <a class="primary" href="#layanan">Explore our services <span class="arrow">→</span></a>
+        </div>
+        <div class="heroArt">
+            <div class="blob">
+                <img class="heroLogoIcon" src="public/images/nesha-logo.svg" alt="Logo toko kecil nesha">
+                <strong>nesha</strong>
+                <small>digital goodies</small>
+            </div>
+            <i class="spark s1">✦</i>
+            <i class="spark s2">✧</i>
+            <i class="spark s3">♡</i>
+        </div>
+    </section>
+
+    <section id="tentang" class="introSection">
+        <div class="introCard">
+            <div class="introBanner">
+                <img src="public/images/nesha-banner.jpg" alt="Banner perkenalan toko kecil nesha">
+            </div>
+            <div class="introBody">
+                <div class="introAvatarWrap">
+                    <img src="public/images/nesha-profile.png" alt="Profil toko kecil nesha">
+                </div>
+                <span class="eyebrow">✦ ABOUT TOKO KECIL NESHA</span>
+                <h2 class="introTitle">Hai, kenalan sama Nesha yuk! ♡</h2>
+                <p class="introSub">
+                    Selamat datang di toko kecil nesha — ruang mungil untuk kebutuhan aplikasi premium dan jasa tugasmu.
+                    Semua layanan diproses rapi, aman, dan ditemani admin yang siap bantu kamu!
+                </p>
+                <div class="trustBadges">
+                    <span class="trustPill p1">✦ 100% Trusted, Aman &amp; Terpercaya</span>
+                    <span class="trustPill p2">⚡ Fast Respon</span>
+                    <span class="trustPill p3">🛡️ Full Garansi</span>
+                    <span class="trustPill p4">♡ Admin Ramah</span>
+                    <span class="trustPill p5">🎟️ Free Loyalty Card</span>
+                    <span class="trustPill p6">✿ Business Since Januari 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="section">
+        <div class="head">
+            <span class="eyebrow">A LITTLE SOMETHING FOR YOU</span>
+            <h2>What are you looking for?</h2>
+            <p>Pilih layanan yang kamu butuhkan ♡</p>
+        </div>
+        <div class="services">
+            <button type="button" class="service pink" onclick="choose('application')">
+                <span class="ico">▶</span>
+                <small>01 / DIGITAL APPS</small>
+                <h3>Aplikasi Premium</h3>
+                <p>Streaming, editing, education, music, dan kebutuhan digital lainnya.</p>
+                <b>Explore apps →</b>
+            </button>
+            <button type="button" class="service blue" onclick="choose('task_service')">
+                <span class="ico">✎</span>
+                <small>02 / CREATIVE SERVICES</small>
+                <h3>Joki Tugas</h3>
+                <p>Edit video, poster, PPT, infografis, leaflet, formatting, dan custom.</p>
+                <b>Explore services →</b>
+            </button>
+        </div>
+    </section>
+
+    <section id="katalog" class="section catalog">
+        <div class="head">
+            <span class="eyebrow">THE COLLECTION</span>
+            <h2>Find your little favorite</h2>
+            <p>Pilih aplikasi atau layanan yang kamu perlukan.</p>
+        </div>
+        <div class="tabs">
+            <button type="button" class="active" onclick="choose('all',this)">Semua</button>
+            <button type="button" onclick="choose('application',this)">Aplikasi Premium</button>
+            <button type="button" onclick="choose('task_service',this)">Joki Tugas</button>
+        </div>
+        <div class="tools">
+            <input id="search" placeholder="⌕ Cari aplikasi atau layanan..." oninput="render()">
+            <select id="category" onchange="render()">
+                <option value="all">Semua kategori</option>
+            </select>
+        </div>
+        <div id="products" class="grid"></div>
+    </section>
+
+    <section id="keranjang" class="section cart">
+        <div class="head">
+            <span class="eyebrow">YOUR ORDER</span>
+            <h2>Shopping cart ♡</h2>
+            <p>Periksa pilihanmu sebelum melanjutkan ke WhatsApp.</p>
+        </div>
+        <div class="cartbox">
+            <div id="cartitems">
+                <p style="text-align:center;color:var(--muted);padding:25px">Keranjangmu masih kosong ♡</p>
+            </div>
+            <div class="checkout">
+                <div class="total"><span>Total harga tetap</span><b id="total">Rp0</b></div>
+                <button type="button" onclick="checkout()">☏ Pesan via WhatsApp</button>
+            </div>
+            <small style="display:block;margin-top:10px;color:var(--muted)">* Harga layanan yang belum ditentukan akan
+                dikonfirmasi admin.</small>
+        </div>
+    </section>
+
+    <section id="rekap" class="section recapSection">
+        <div id="adminLoginCard" class="adminLoginCard">
+            <span class="eyebrow">🔒 PRIVASI TERKUNCI</span>
+            <h3>Login Admin Nesha ♡</h3>
+            <p style="color:var(--muted);font-size:13px;margin:0 0 14px">Fitur rekap hanya dapat diakses oleh admin toko
+                kecil nesha.</p>
+            <label>Username<input id="adminUser" placeholder="neshanly"></label>
+            <label>Password<input id="adminPass" type="password" placeholder="••••••••"
+                    onkeydown="if(event.key==='Enter') adminLogin()"></label>
+            <button type="button" class="pdfBtn" style="width:100%;justify-content:center;margin-top:8px"
+                onclick="adminLogin()">🔑 Buka Rekap Admin</button>
+            <p id="adminError" style="color:#B20710;font-size:12px;font-weight:700;margin:10px 0 0;display:none"></p>
+        </div>
+        <div id="rekapContent" style="display:none">
+            <div class="head">
+                <span class="eyebrow">PRIVATE ADMIN RECAP</span>
+                <h2>Histori Rekap Pesanan ♡</h2>
+                <p>Otomatis tercatat saat customer klik Pesan via WhatsApp. Terpisah antara Aplikasi Premium dan Joki
+                    Tugas.</p>
+                <button type="button" class="pdfBtn" style="margin-top:12px" onclick="adminLogout()">🔒 Kunci &amp;
+                    Keluar Admin</button>
+            </div>
+            <div class="recapBox">
+                <div class="printOnlyHeader">
+                    <h2>Laporan Rekap Pesanan — toko kecil nesha ♡</h2>
+                    <p id="printPeriodInfo"></p>
+                </div>
+                <div class="recapControls">
+                    <div class="periodBtns">
+                        <button type="button" class="active" onclick="setRecapPeriod('all', this)">Semua</button>
+                        <button type="button" onclick="setRecapPeriod('weekly', this)">Perminggu</button>
+                        <button type="button" onclick="setRecapPeriod('monthly', this)">Perbulan</button>
+                        <input type="week" id="recapWeek" class="periodInput" style="display:none"
+                            aria-label="Pilih minggu" onchange="drawRecap()">
+                        <input type="month" id="recapMonth" class="periodInput" style="display:none"
+                            aria-label="Pilih bulan" onchange="drawRecap()">
+                        <select id="recapServiceFilter" class="periodInput" aria-label="Filter jenis layanan"
+                            onchange="drawRecap()">
+                            <option value="all">Semua Layanan</option>
+                            <option value="application">Aplikasi Premium</option>
+                            <option value="task_service">Joki Tugas</option>
+                        </select>
+                    </div>
+                    <div class="exportGroup">
+                        <button type="button" class="pdfBtn" onclick="exportRecapPdf()">⎙ Convert ke PDF</button>
+                        <button type="button" class="excelBtn" onclick="exportRecapExcel()">📊 Export ke Excel</button>
+                    </div>
+                </div>
+                <div class="recapStats">
+                    <div><small>Total pesanan</small><b id="recapCount">0</b></div>
+                    <div><small>Aplikasi Premium</small><b id="recapApps">0 order</b></div>
+                    <div><small>Joki Tugas</small><b id="recapTasks">0 order</b></div>
+                    <div><small>Total nominal tetap</small><b id="recapSum">Rp0</b></div>
+                </div>
+                <div class="tableWrap">
+                    <table class="recapTable">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Jenis</th>
+                                <th>Item &amp; Plan</th>
+                                <th>Total</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recapBody"></tbody>
+                    </table>
+                    <p id="recapEmpty" style="text-align:center;color:var(--muted);padding:20px;display:none">Belum ada
+                        histori pesanan pada periode ini ♡</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cara" class="section how">
+        <div class="head">
+            <span class="eyebrow">SIMPLE &amp; EASY</span>
+            <h2>How to order?</h2>
+        </div>
+        <div class="steps">
+            <div>
+                <div class="stepTop">
+                    <b>01</b>
+                    <span class="stepIcon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <path d="M18 24h28l-3 26H21l-3-26Z" fill="#F5B8D0" stroke="#4A332A" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <path d="M24 24v-4a8 8 0 0 1 16 0v4" stroke="#4A332A" stroke-width="3"
+                                stroke-linecap="round" />
+                            <circle cx="45" cy="44" r="10" fill="#FFE49B" stroke="#4A332A" stroke-width="2.6" />
+                            <path d="M45 40v8M41 44h8" stroke="#4A332A" stroke-width="2.6" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </div>
+                <h3>Pilih Layanan &amp; Masuk Keranjang</h3>
+                <p>Buka menu Katalog, pilih plan aplikasi atau layanan joki tugas yang kamu butuhkan, lalu masukkan ke
+                    keranjang.</p>
+            </div>
+            <div>
+                <div class="stepTop">
+                    <b>02</b>
+                    <span class="stepIcon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <path
+                                d="M14 28c0-9 8-16 18-16s18 7 18 16-8 16-18 16c-3 0-6-.6-8.5-1.8L15 46l2.6-7.6C15.3 35.6 14 32 14 28Z"
+                                fill="#FFE49B" stroke="#4A332A" stroke-width="3" stroke-linejoin="round" />
+                            <path
+                                d="M25 26c1.5 4.5 5 8 9.5 9.5l3-2.4c.6-.5 1.4-.4 2 .1l3.2 2.6c.7.6.7 1.6.1 2.2-1.8 1.8-4.4 2.4-6.9 1.6-6.2-2-11.2-7-13.2-13.2-.8-2.5-.2-5.1 1.6-6.9.6-.6 1.6-.6 2.2.1l2.6 3.2c.5.6.6 1.4.1 2l-2.2 1.3Z"
+                                fill="#FFF9FC" stroke="#4A332A" stroke-width="2.2" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </div>
+                <h3>Pesan via WhatsApp</h3>
+                <p>Buka menu Keranjang lalu klik Pesan via WhatsApp untuk langsung terhubung ke admin beserta detail
+                    pesananmu.</p>
+            </div>
+            <div>
+                <div class="stepTop">
+                    <b>03</b>
+                    <span class="stepIcon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="12" y="20" width="40" height="28" rx="7" fill="#A9CFF5" stroke="#4A332A"
+                                stroke-width="3" />
+                            <path d="M12 29h40" stroke="#4A332A" stroke-width="3" />
+                            <rect x="34" y="34" width="14" height="8" rx="4" fill="#FFE49B" stroke="#4A332A"
+                                stroke-width="2.4" />
+                            <circle cx="21" cy="38" r="3" fill="#FFF9FC" />
+                        </svg>
+                    </span>
+                </div>
+                <h3>Pembayaran Mudah</h3>
+                <p>Setelah masuk ke WhatsApp, lakukan pembayaran via E-Wallet (GoPay, ShopeePay, DANA, dsb.) atau
+                    Transfer Bank (SeaBank dan BCA).</p>
+            </div>
+            <div>
+                <div class="stepTop">
+                    <b>04</b>
+                    <span class="stepIcon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="17" y="10" width="26" height="44" rx="6" fill="#C8B4ED" stroke="#4A332A"
+                                stroke-width="2.8" />
+                            <rect x="21" y="16" width="18" height="26" rx="3" fill="#FFF9FC" />
+                            <path d="M25 29l4 4 7-8" stroke="#4A332A" stroke-width="2.8" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M44 28l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11v-6l7-3Z" fill="#FFE49B" stroke="#4A332A"
+                                stroke-width="2.4" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </div>
+                <h3>Proses Admin, Akun Aktif &amp; Garansi</h3>
+                <p>Akun akan diproses admin hingga aktif. Kamu berhak mendapatkan garansi jika mengirimkan bukti
+                    screenshot berhasil login!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <div>
+            <a class="brand" href="#">toko kecil nesha <span>♡</span></a>
+            <p>your little space for premium digital needs.</p>
+        </div>
+        <div class="social">
+            <a href="https://x.com/dewleit" target="_blank" rel="noreferrer">𝕏 @dewleit</a>
+            <a href="https://padlet.com/agnel8383/padlet-42knpii1ktkm7noz" target="_blank" rel="noreferrer">♡
+                Testimonials</a>
+            <a href="http://tiny.cc/contactnesha" target="_blank" rel="noreferrer">☏ WhatsApp</a>
+        </div>
+        <small>© 2026 toko kecil nesha. Made with ♡</small>
+    </footer>
+
+    <script>
+        const ADMIN_WHATSAPP_URL = "http://tiny.cc/contactnesha";
+
+        // Atur masing-masing logo di sini: isi `logoUrl` dengan URL/path gambar (contoh: "./logos/netflix.png")
+        // atau kosongkan untuk memakai logo SVG bawaan tiap aplikasi/layanan.
+        const money = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
+
+        const items = [
+            // 1. STREAMING APPS
+            {
+                id: "netflix", name: "Netflix", category: "Streaming Apps", type: "application",
+                desc: "Tersedia paket Harian dan Bulanan (1P1U, 1P2U, Semi-private).", priceLabel: "Mulai Rp6.000", logoUrl: "",
+                variants: [
+                    { group: "Harian", options: [{ label: "1 hari", price: 6000 }, { label: "3 hari", price: 12000 }, { label: "5 hari", price: 15000 }, { label: "7 hari", price: 18000 }] },
+                    { group: "Bulanan", options: [{ label: "1P1U", price: 45000 }, { label: "1P2U", price: 30000 }, { label: "Semi-private", price: 55000 }] }
+                ]
+            },
+            {
+                id: "prime", name: "Prime Video", category: "Streaming Apps", type: "application",
+                desc: "Akses streaming film dan serial dengan pilihan Sharing atau Private.", priceLabel: "Mulai Rp4.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 hari", price: 4000 }, { label: "3 hari", price: 8000 }, { label: "7 hari", price: 12000 }, { label: "1 bulan", price: 20000 }] },
+                    { group: "Private", options: [{ label: "1 bulan", price: 35000 }] }
+                ]
+            },
+            {
+                id: "disney", name: "Disney+", category: "Streaming Apps", type: "application",
+                desc: "Premium Plan dengan pilihan durasi harian hingga bulanan (6U & 3U).", priceLabel: "Mulai Rp5.000", logoUrl: "",
+                variants: [
+                    { group: "Premium Plan", options: [{ label: "1 hari 6U", price: 5000 }, { label: "3 hari 6U", price: 12000 }, { label: "7 hari 6U", price: 20000 }, { label: "1 bulan 6U", price: 35000 }, { label: "1 bulan 3U", price: 55000 }] }
+                ]
+            },
+            {
+                id: "hbo", name: "HBO", category: "Streaming Apps", type: "application",
+                desc: "Tersedia paket Sharing Ultimate dan Sharing Standard.", priceLabel: "Mulai Rp5.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing Ultimate", options: [{ label: "1 hari", price: 8000 }, { label: "3 hari", price: 18000 }, { label: "7 hari", price: 25000 }, { label: "1 bulan", price: 45000 }] },
+                    { group: "Sharing Standard", options: [{ label: "1 hari", price: 5000 }, { label: "3 hari", price: 8000 }, { label: "7 hari", price: 15000 }, { label: "1 bulan", price: 25000 }] }
+                ]
+            },
+            {
+                id: "iqiyi", name: "iQIYI", category: "Streaming Apps", type: "application",
+                desc: "Nonton drama & anime dengan pilihan Sharing Standard atau Premium.", priceLabel: "Mulai Rp4.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing Standard", options: [{ label: "1 hari", price: 4000 }, { label: "3 hari", price: 8000 }, { label: "7 hari", price: 12000 }, { label: "1 bulan", price: 15000 }] },
+                    { group: "Sharing Premium", options: [{ label: "1 bulan", price: 25000 }] }
+                ]
+            },
+            {
+                id: "viu", name: "Viu", category: "Streaming Apps", type: "application",
+                desc: "Paket Private Anti Limit dari 1 hari sampai 3 bulan.", priceLabel: "Mulai Rp3.000", logoUrl: "",
+                variants: [
+                    { group: "Private Anti Limit", options: [{ label: "1 hari", price: 3000 }, { label: "3 hari", price: 6000 }, { label: "7 hari", price: 10000 }, { label: "1 bulan", price: 15000 }, { label: "2 bulan", price: 20000 }, { label: "3 bulan", price: 25000 }] }
+                ]
+            },
+            {
+                id: "wetv", name: "WeTV", category: "Streaming Apps", type: "application",
+                desc: "Paket Sharing harian dan bulanan untuk nonton bebas iklan.", priceLabel: "Mulai Rp5.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 hari", price: 5000 }, { label: "3 hari", price: 7000 }, { label: "7 hari", price: 10000 }, { label: "1 bulan", price: 15000 }] }
+                ]
+            },
+            {
+                id: "vidio", name: "Vidio Platinum (Bukan Ultimate)", category: "Streaming Apps", type: "application",
+                desc: "Paket 1 bulan Sharing & Private untuk All Device, Mobile Only, atau TV Only.", priceLabel: "Mulai Rp25.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing 1 Bulan", options: [{ label: "All Device", price: 35000 }, { label: "Mobile Only", price: 30000 }, { label: "TV Only", price: 25000 }] },
+                    { group: "Private 1 Bulan", options: [{ label: "All Device", price: 55000 }, { label: "Mobile Only", price: 40000 }, { label: "TV Only", price: 35000 }] }
+                ]
+            },
+            {
+                id: "loklok", name: "Loklok", category: "Streaming Apps", type: "application",
+                desc: "Tersedia Sharing Basic (harian & bulanan) dan Sharing Standard.", priceLabel: "Mulai Rp5.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing Basic", options: [{ label: "1 hari", price: 5000 }, { label: "3 hari", price: 8000 }, { label: "7 hari", price: 15000 }, { label: "1 bulan", price: 27000 }] },
+                    { group: "Sharing Standard", options: [{ label: "1 bulan", price: 30000 }] }
+                ]
+            },
+            {
+                id: "bstation", name: "Bstation", category: "Streaming Apps", type: "application",
+                desc: "Nonton anime & konten kreatif dengan pilihan Sharing atau Private.", priceLabel: "Mulai Rp15.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 bulan", price: 15000 }, { label: "3 bulan", price: 25000 }] },
+                    { group: "Private", options: [{ label: "1 bulan", price: 40000 }] }
+                ]
+            },
+
+            // 2. EDITING APPS
+            {
+                id: "canva", name: "Canva", category: "Editing Apps", type: "application",
+                desc: "Desain lebih cepat dengan fitur pro. Tersedia paket Harian & Bulanan.", priceLabel: "Mulai Rp3.000", logoUrl: "",
+                variants: [
+                    { group: "Harian", options: [{ label: "1 hari", price: 3000 }, { label: "3 hari", price: 5000 }, { label: "7 hari", price: 7000 }] },
+                    { group: "Bulanan", options: [{ label: "1 bulan", price: 12000 }, { label: "2 bulan", price: 14000 }, { label: "3 bulan", price: 17000 }, { label: "6 bulan", price: 27000 }] }
+                ]
+            },
+            {
+                id: "capcut", name: "CapCut", category: "Editing Apps", type: "application",
+                desc: "Edit video dengan template & efek pro. Pilihan Sharing dan Private.", priceLabel: "Mulai Rp7.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 hari", price: 7000 }, { label: "3 hari", price: 15000 }, { label: "7 hari", price: 20000 }, { label: "1 bulan", price: 45000 }] },
+                    { group: "Private", options: [{ label: "1 hari", price: 8000 }, { label: "3 hari", price: 18000 }, { label: "7 hari", price: 25000 }, { label: "1 bulan", price: 65000 }] }
+                ]
+            },
+            {
+                id: "camscanner", name: "CamScanner", category: "Editing Apps", type: "application",
+                desc: "Scan dokumen rapi tanpa watermark dengan pilihan Sharing & Private.", priceLabel: "Mulai Rp20.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 bulan", price: 20000 }] },
+                    { group: "Private", options: [{ label: "1 bulan", price: 30000 }] }
+                ]
+            },
+            {
+                id: "alight_motion", name: "Alight Motion", category: "Editing Apps", type: "application",
+                desc: "Motion graphics & animasi pro, tersedia Sharing dan Private 1 bulan.", priceLabel: "Mulai Rp15.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 bulan", price: 15000 }] },
+                    { group: "Private", options: [{ label: "1 bulan", price: 35000 }] }
+                ]
+            },
+            {
+                id: "picsart", name: "PicsArt", category: "Editing Apps", type: "application",
+                desc: "Edit foto, kolase, dan stiker premium dengan Sharing atau Private.", priceLabel: "Mulai Rp15.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "1 bulan", price: 15000 }] },
+                    { group: "Private", options: [{ label: "1 bulan", price: 25000 }] }
+                ]
+            },
+            {
+                id: "ibispaint", name: "ibis Paint X", category: "Editing Apps", type: "application",
+                desc: "Aplikasi gambar & ilustrasi digital paket Sharing 6 bulan atau 1 tahun.", priceLabel: "Mulai Rp30.000", logoUrl: "",
+                variants: [
+                    { group: "Sharing", options: [{ label: "6 bulan", price: 30000 }, { label: "1 tahun", price: 40000 }] }
+                ]
+            },
+
+            // 3. MUSIC APPS
+            {
+                id: "apple_music", name: "Apple Music", category: "Music Apps", type: "application",
+                desc: "Streaming musik bebas iklan dengan pilihan Famplan & Indplan.", priceLabel: "Mulai Rp23.000", logoUrl: "",
+                variants: [
+                    { group: "Famplan", options: [{ label: "1 bulan", price: 23000 }, { label: "2 bulan", price: 30000 }, { label: "3 bulan", price: 38000 }] },
+                    { group: "Indplan", options: [{ label: "1 bulan", price: 30000 }] }
+                ]
+            },
+            {
+                id: "spotify", name: "Spotify", category: "Music Apps", type: "application",
+                desc: "Musik & podcast bebas iklan. Pilihan Famplan Bulanan dan Indplan Replace.", priceLabel: "Mulai Rp25.000", logoUrl: "",
+                variants: [
+                    { group: "Famplan Bulanan", options: [{ label: "1 bulan", price: 25000 }, { label: "2 bulan", price: 50000 }] },
+                    { group: "Indplan Bulanan Replace", options: [{ label: "1 bulan", price: 35000 }, { label: "2 bulan", price: 55000 }] }
+                ]
+            },
+
+            // 4. JOKI TUGAS
+            { id: "formatting", name: "Joki Formatting", category: "Formatting", type: "task_service", desc: "Perapian dokumen Word, makalah, laporan, proposal, margin, spasi, dan daftar isi.", priceLabel: "Mulai Rp10.000", logoUrl: "" },
+            { id: "poster", name: "Joki Poster / Poster Ilmiah", category: "Poster", type: "task_service", desc: "Desain poster ilmiah, akademik, promosi, dan event.", priceLabel: "Mulai Rp30.000", logoUrl: "" },
+            { id: "infografis", name: "Joki Infografis", category: "Infografis", type: "task_service", desc: "Visualisasi data dan informasi yang menarik.", priceLabel: "Mulai Rp35.000", logoUrl: "" },
+            { id: "video", name: "Joki Edit Video", category: "Edit Video", type: "task_service", desc: "Editing video presentasi, tugas, promosi, dan konten. *Tergantung konsep editan.", priceLabel: "Rp15.000/menit", logoUrl: "" },
+            { id: "ppt", name: "Joki PPT", category: "PPT", type: "task_service", desc: "Pembuatan dan perapian presentasi yang menarik dan terstruktur.", priceLabel: "Rp4.000/slide", logoUrl: "" },
+            { id: "leaflet", name: "Joki Leaflet", category: "Leaflet", type: "task_service", desc: "Desain leaflet edukasi, promosi, dan informasi.", priceLabel: "Mulai Rp25.000", logoUrl: "" },
+            { id: "handwriting", name: "Joki Tulis Tangan", category: "Tulis Tangan", type: "task_service", desc: "Penulisan ulang catatan sesuai permintaan. *Tergantung kertas yang dipakai.", priceLabel: "Mulai Rp5.000/hal", logoUrl: "" },
+            { id: "custom", name: "Custom Joki", category: "Custom Joki", type: "task_service", desc: "Ceritakan kebutuhan khusus yang kamu inginkan.", priceLabel: "Harga menyesuaikan", logoUrl: "" }
+        ];
+
+        const logos = {
+            netflix: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#18181D"/><path d="M21 15h7.2v34H21V15Z" fill="#B20710"/><path d="M35.8 15H43v34h-7.2V15Z" fill="#B20710"/><path d="M21 15h7.2l14.8 34h-7.2L21 15Z" fill="#E50914"/></svg>`,
+            prime: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="primeGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#26C6FF"/><stop offset="1" stop-color="#0078C8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#primeGrad)"/><path d="M26 19.5c0-1.3 1.4-2.1 2.5-1.4l15 9.5c1 .6 1 2.2 0 2.8l-15 9.5c-1.1.7-2.5-.1-2.5-1.4v-19Z" fill="#FFFFFF"/><path d="M18 45.5c8.5 5 19.5 5 28 0" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M43 43.2l4.5 1.8-1.5 4.4" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            disney: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="disneyGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#091C5A"/><stop offset="1" stop-color="#1452D8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#disneyGrad)"/><path d="M14 35c5-10 22-16 35-8" stroke="#6CE5FF" stroke-width="2.8" stroke-linecap="round"/><text x="16" y="42" fill="#FFFFFF" font-size="18" font-weight="800" font-family="sans-serif">D+</text></svg>`,
+            hbo: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#171520"/><text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900" font-family="sans-serif" letter-spacing="0.5">HBO</text><circle cx="44.2" cy="31.5" r="2.2" fill="#C8B4ED"/></svg>`,
+            iqiyi: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#00BE06"/><circle cx="32" cy="32" r="16" fill="#FFFFFF"/><path d="M28 24.5l12 7.5-12 7.5v-15Z" fill="#00BE06"/></svg>`,
+            viu: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="viuGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD233"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#viuGrad)"/><text x="32" y="39" text-anchor="middle" fill="#1F1815" font-size="22" font-weight="900" font-family="sans-serif">viu</text></svg>`,
+            wetv: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#1B254B"/><path d="M22 20c0-2 2.2-3.2 4-2.2l19 11c1.7 1 1.7 3.4 0 4.4l-19 11c-1.8 1-4-.2-4-2.2V20Z" fill="#FF7A1A"/><path d="M26 24.5l13 7.5-13 7.5v-15Z" fill="#38BDF8"/></svg>`,
+            vidio: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FD1C49"/><path d="M18 20l14 25L46 20h-7.5L32 33 25.5 20H18Z" fill="#FFFFFF"/></svg>`,
+            loklok: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lokGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FF5252"/><stop offset="1" stop-color="#FF8E3C"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lokGrad)"/><rect x="16" y="21" width="13" height="22" rx="6.5" fill="#FFFFFF"/><rect x="35" y="21" width="13" height="22" rx="6.5" fill="#FFFFFF"/><circle cx="22.5" cy="34" r="3.5" fill="#1F1815"/><circle cx="41.5" cy="34" r="3.5" fill="#1F1815"/></svg>`,
+            bstation: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#00A1D6"/><path d="M23 15l5 5M41 15l-5 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><rect x="15" y="21" width="34" height="25" rx="6" fill="#FFFFFF"/><path d="M24 31v5M40 31v5" stroke="#00A1D6" stroke-width="3.5" stroke-linecap="round"/><path d="M28 39c2 2 6 2 8 0" stroke="#FB7299" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+            spotify: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#1ED760"/><path d="M18 25.5c9.6-2.8 20.6-2.2 29 2.2" stroke="#121212" stroke-width="4.2" stroke-linecap="round"/><path d="M20.5 34c7.8-2.2 16.6-1.7 23.5 2" stroke="#121212" stroke-width="3.6" stroke-linecap="round"/><path d="M22.8 42c6-1.6 12.6-1.2 18 1.6" stroke="#121212" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+            apple_music: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="amGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#amGrad)"/><path d="M26 42V22l18-4v20" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="43" r="5" fill="#FFFFFF"/><circle cx="40" cy="39" r="5" fill="#FFFFFF"/></svg>`,
+            capcut: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#141418"/><path d="M17 22l15 10-15 10V22Z" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/><path d="M47 22L32 32l15 10" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 19h22a4 4 0 0 1 4 4v2M21 45h22a4 4 0 0 0 4-4v-2" stroke="#A9CFF5" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+            canva: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="canvaGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#00C4CC"/><stop offset="0.55" stop-color="#5E60CE"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#canvaGrad)"/><path d="M42.5 24.5c-2.3-3.2-6.2-4.7-10.3-4.2-7.8.9-13.2 8.4-12.1 16.3.9 6.6 6.2 10.7 12.2 10.2 4.6-.4 8.2-2.7 10.4-6.4" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round"/></svg>`,
+            camscanner: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="csGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#134E6F"/><stop offset="1" stop-color="#19B596"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#csGrad)"/><path d="M16 23v-5h5M48 23v-5h-5M16 41v5h5M48 41v5h-5" stroke="#FFE49B" stroke-width="3" stroke-linecap="round"/><text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800" font-family="sans-serif">CS</text></svg>`,
+            alight_motion: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0E1C26"/><circle cx="32" cy="32" r="16" stroke="#00E5A3" stroke-width="4"/><circle cx="32" cy="32" r="9" stroke="#38BDF8" stroke-width="3.5"/><circle cx="32" cy="32" r="3.5" fill="#FFFFFF"/></svg>`,
+            picsart: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="paGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FF2B85"/><stop offset="1" stop-color="#7A28FF"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#paGrad)"/><circle cx="33" cy="28" r="11" stroke="#FFFFFF" stroke-width="5.5"/><path d="M22 28v19" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/></svg>`,
+            ibispaint: `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="ibGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#2196F3"/><stop offset="1" stop-color="#3F51B5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ibGrad)"/><path d="M21 43l5-15 16-12 4 4-12 16-13 7Z" fill="#FFFFFF"/><path d="M40 36l8 8M48 36l-8 8" stroke="#FFE49B" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+            video: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><rect x="13" y="18" width="38" height="28" rx="7" fill="#A9CFF5" stroke="#4A332A" stroke-width="2.5"/><path d="M28 26.5l10 5.5-10 5.5v-11Z" fill="#FFE49B" stroke="#4A332A" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            poster: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><rect x="17" y="12" width="30" height="40" rx="6" fill="#F5B8D0" stroke="#4A332A" stroke-width="2.5"/><circle cx="27" cy="24" r="4.5" fill="#FFE49B" stroke="#4A332A" stroke-width="2"/><path d="M22 40l8-8 6 5 5-4 4 7H22Z" fill="#FFF9FC" stroke="#4A332A" stroke-width="2" stroke-linejoin="round"/></svg>`,
+            ppt: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><rect x="13" y="15" width="38" height="28" rx="6" fill="#C8B4ED" stroke="#4A332A" stroke-width="2.5"/><path d="M23 35v-7M32 35V23M41 35v-10" stroke="#FFE49B" stroke-width="4" stroke-linecap="round"/><path d="M24 49l8-6 8 6" stroke="#4A332A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            infografis: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><circle cx="30" cy="34" r="14" fill="#A9CFF5" stroke="#4A332A" stroke-width="2.5"/><path d="M30 20v14h14A14 14 0 0 0 30 20Z" fill="#FFE49B" stroke="#4A332A" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+            leaflet: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><path d="M13 18l13-3v31l-13 3V18Z" fill="#F5B8D0" stroke="#4A332A" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 15l12 3v31l-12-3V15Z" fill="#FFE49B" stroke="#4A332A" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 18l13-3v31l-13 3V18Z" fill="#A9CFF5" stroke="#4A332A" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
+            formatting: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><rect x="17" y="13" width="30" height="38" rx="6" fill="#C8B4ED" stroke="#4A332A" stroke-width="2.5"/><path d="M24 23h16M24 30h16M24 37h10" stroke="#FFF9FC" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+            handwriting: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><rect x="15" y="15" width="28" height="34" rx="6" fill="#FFE49B" stroke="#4A332A" stroke-width="2.4"/><path d="M35 42l12-16 4 3-12 16-5 1 1-4Z" fill="#F5B8D0" stroke="#4A332A" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            custom: `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFF9FC"/><path d="M32 14l4.5 11.5L48 30l-11.5 4.5L32 46l-4.5-11.5L16 30l11.5-4.5L32 14Z" fill="#FFE49B" stroke="#4A332A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="47" cy="17" r="3.5" fill="#F5B8D0" stroke="#4A332A" stroke-width="2"/></svg>`
+        };
+
+        function renderLogo(item) {
+            if (item.logoUrl) {
+                return `<div class="logoBadge"><img src="${item.logoUrl}" alt="Logo ${item.name}"></div>`;
+            }
+            return `<div class="logoBadge" aria-label="Logo ${item.name}">${logos[item.id] || logos.custom}</div>`;
+        }
+
+        let section = "all", cart = [], selectedVariant = {};
+        items.forEach(item => {
+            if (item.variants && item.variants.length) {
+                const g = item.variants[0], o = g.options[0];
+                selectedVariant[item.id] = { group: g.group, label: o.label, price: o.price };
+            }
+        });
+
+        function pickVariant(id, val) {
+            const item = items.find(x => x.id === id);
+            if (!item || !item.variants) return;
+            const [groupName, optLabel] = val.split("::");
+            const g = item.variants.find(v => v.group === groupName);
+            const o = g && g.options.find(opt => opt.label === optLabel);
+            if (o) {
+                selectedVariant[id] = { group: groupName, label: o.label, price: o.price };
+                const priceEl = document.getElementById('price-' + id);
+                if (priceEl) priceEl.textContent = money(o.price);
+            }
+        }
+
+        function toggleDrawer(open) {
+            document.getElementById('featureDrawerOverlay').classList.toggle('open', open);
+        }
+
+        function setView(v, scrollTarget) {
+            const sections = {
+                home: [document.querySelector('.hero'), document.getElementById('tentang'), document.getElementById('layanan'), document.getElementById('cara')],
+                katalog: [document.getElementById('katalog')],
+                keranjang: [document.getElementById('keranjang')],
+                rekap: [document.getElementById('rekap')]
+            };
+            Object.values(sections).flat().forEach(el => { if (el) el.classList.add('viewHidden'); });
+            (sections[v] || []).forEach(el => { if (el) el.classList.remove('viewHidden'); });
+
+            ['home', 'katalog'].forEach(k => {
+                const navEl = document.getElementById('nav-' + k);
+                if (navEl) navEl.classList.toggle('activeNav', v === k);
+            });
+            ['home', 'katalog', 'keranjang'].forEach(k => {
+                const mEl = document.getElementById('m-' + k);
+                if (mEl) mEl.classList.toggle('active', v === k);
+            });
+
+            if (v === 'rekap') renderAdminGate();
+            if (scrollTarget) {
+                setTimeout(() => document.getElementById(scrollTarget)?.scrollIntoView({ behavior: 'smooth' }), 40);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function choose(s, btn, skipScroll) {
+            section = s;
+            document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            else document.querySelectorAll('.tabs button')[s === "all" ? 0 : s === "application" ? 1 : 2].classList.add('active');
+            let cats = [...new Set(items.filter(x => s === "all" || x.type === s).map(x => x.category))];
+            document.getElementById('category').innerHTML = '<option value="all">Semua kategori</option>' + cats.map(c => `<option>${c}</option>`).join('');
+            render();
+            if (!skipScroll) setView('katalog');
+        }
+
+        function render() {
+            let q = document.getElementById('search').value.toLowerCase(), cat = document.getElementById('category').value;
+            let filtered = items.filter(x => (section === "all" || x.type === section) && (cat === "all" || x.category === cat) && (x.name + " " + x.desc).toLowerCase().includes(q));
+            document.getElementById('products').innerHTML = filtered.map((x) => {
+                const chosen = selectedVariant[x.id];
+                const variantHtml = x.variants && chosen ? `
+      <div class="variantWrap">
+        <select aria-label="Pilih plan ${x.name}" class="variantSelect" onchange="pickVariant('${x.id}', this.value)">
+          ${x.variants.map(g => `<optgroup label="${g.group}">${g.options.map(o => `<option value="${g.group}::${o.label}" ${chosen.group === g.group && chosen.label === o.label ? 'selected' : ''}>${g.group} · ${o.label} — ${money(o.price)}</option>`).join('')}</optgroup>`).join('')}
+        </select>
+      </div>` : '';
+                return `
+    <article class="product">
+      <div class="art ${x.type === 'task_service' ? 'task' : ''}">
+        ${renderLogo(x)}
+        <small>${x.category}</small>
+      </div>
+      <div class="body">
+        <span class="tag">${x.type === 'application' ? 'PREMIUM APP' : 'JOKI TUGAS'}</span>
+        <h3>${x.name}</h3>
+        <p>${x.desc}</p>
+        ${variantHtml}
+        <div class="foot">
+          <strong id="price-${x.id}">${chosen ? money(chosen.price) : x.priceLabel}</strong>
+          <button type="button" onclick="add('${x.id}')">+ Keranjang</button>
+        </div>
+      </div>
+    </article>`;
+            }).join('') || '<p>Belum ada layanan pada kategori ini.</p>';
+        }
+
+        function add(id) {
+            let item = items.find(x => x.id === id);
+            let chosen = selectedVariant[id] ? { ...selectedVariant[id] } : null;
+            cart.push({ item, variant: chosen });
+            drawCart();
+            toast(chosen ? `${item.name} (${chosen.group} · ${chosen.label}) ditambahkan ♡` : `${item.name} ditambahkan ke keranjang ♡`);
+        }
+
+        function drawCart() {
+            document.getElementById('count').textContent = cart.length;
+            const sum = cart.reduce((s, l) => s + (l.variant ? l.variant.price : 0), 0);
+            document.getElementById('total').textContent = money(sum);
+            document.getElementById('cartitems').innerHTML = cart.length ? cart.map((l, i) => `
+    <div class="cartrow">
+      <div><b>${l.item.name}</b><small>${l.variant ? `${l.variant.group} · ${l.variant.label} · ` : ''}${l.item.category}</small></div>
+      <b>${l.variant ? money(l.variant.price) : l.item.priceLabel}</b>
+      <button type="button" aria-label="Hapus ${l.item.name}" onclick="removeItem(${i})">✕</button>
+    </div>`).join('') : '<p style="text-align:center;color:var(--muted);padding:25px">Keranjangmu masih kosong ♡</p>';
+        }
+
+        function removeItem(i) { cart.splice(i, 1); drawCart(); }
+        function toast(t) { let n = document.createElement('div'); n.className = 'notice'; n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 2200); }
+        function checkout() {
+            if (!cart.length) { toast('Pilih produk atau layanan terlebih dahulu ♡'); return; }
+            const sum = cart.reduce((s, l) => s + (l.variant ? l.variant.price : 0), 0);
+            const orderCode = 'NESHA-' + Date.now().toString().slice(-8);
+            const history = getHistory();
+            history.unshift({
+                id: Date.now(),
+                order_code: orderCode,
+                items: cart.map(l => ({
+                    name: l.item.name,
+                    type: l.item.type,
+                    paket: l.variant ? `${l.variant.group} · ${l.variant.label}` : l.item.category,
+                    price: l.variant ? l.variant.price : null
+                })),
+                total_amount: sum,
+                status: 'Menunggu Konfirmasi',
+                created_at: new Date().toISOString()
+            });
+            saveHistory(history);
+            drawRecap();
+
+            let detail = cart.map((l, i) => `${i + 1}. ${l.item.name}${l.variant ? ` (${l.variant.group} · ${l.variant.label})` : ''} — ${l.item.category} — ${l.variant ? money(l.variant.price) : `${l.item.priceLabel} (konfirmasi admin)`}`).join('\n');
+            let msg = `Halo kak! Saya ingin memesan di toko kecil nesha ♡\n\nNomor Order: ${orderCode}\n\nDETAIL PESANAN\n${detail}\n\nTotal harga tetap: ${money(sum)}${cart.some(l => !l.variant) ? '\n*Catatan: terdapat layanan yang menunggu konfirmasi admin.*' : ''}\n\nMohon info proses selanjutnya. Terima kasih!`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msg).catch(() => { });
+            }
+            window.open(ADMIN_WHATSAPP_URL, '_blank');
+            toast(`Order ${orderCode} terekap & disalin! Tinggal paste di WhatsApp ♡`);
+        }
+
+        const ADMIN_USER = 'neshanly';
+        const ADMIN_PASS = 'kucingkecil';
+
+        function isAdminAuthed() {
+            try { return sessionStorage.getItem('nesha_admin_auth') === '1'; } catch { return false; }
+        }
+        function renderAdminGate() {
+            const authed = isAdminAuthed();
+            document.getElementById('adminLoginCard').style.display = authed ? 'none' : 'block';
+            document.getElementById('rekapContent').style.display = authed ? 'block' : 'none';
+            if (authed) drawRecap();
+        }
+        function adminLogin() {
+            const u = document.getElementById('adminUser').value.trim().toLowerCase();
+            const p = document.getElementById('adminPass').value;
+            const err = document.getElementById('adminError');
+            if (u === ADMIN_USER && p === ADMIN_PASS) {
+                try { sessionStorage.setItem('nesha_admin_auth', '1'); } catch { }
+                err.style.display = 'none';
+                renderAdminGate();
+                toast('Selamat datang kembali, Admin Nesha ♡');
+            } else {
+                err.textContent = 'Username atau password admin salah.';
+                err.style.display = 'block';
+            }
+        }
+        function adminLogout() {
+            try { sessionStorage.removeItem('nesha_admin_auth'); } catch { }
+            document.getElementById('adminPass').value = '';
+            renderAdminGate();
+            toast('Admin dikunci kembali 🔒');
+        }
+
+        function getOrderKind(o) {
+            const list = o.items || [];
+            const hasApp = list.some(x => x.type === 'application' || (!x.type && !x.name.toLowerCase().includes('joki')));
+            const hasTask = list.some(x => x.type === 'task_service' || (!x.type && x.name.toLowerCase().includes('joki')));
+            if (hasApp && hasTask) return 'mixed';
+            return hasTask ? 'task_service' : 'application';
+        }
+
+        let recapPeriod = 'all';
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function getIsoWeekKey(iso) {
+            const d = new Date(iso);
+            const utc = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            const day = utc.getUTCDay() || 7;
+            utc.setUTCDate(utc.getUTCDate() + 4 - day);
+            const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+            return `${utc.getUTCFullYear()}-W${pad2(weekNo)}`;
+        }
+        (function initPeriodInputs() {
+            const now = new Date();
+            document.getElementById('recapWeek').value = getIsoWeekKey(now.toISOString());
+            document.getElementById('recapMonth').value = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+        })();
+        function getHistory() {
+            try { return JSON.parse(localStorage.getItem('nesha_order_history') || '[]'); } catch { return []; }
+        }
+        function saveHistory(list) {
+            try { localStorage.setItem('nesha_order_history', JSON.stringify(list)); } catch { }
+        }
+        function setRecapPeriod(p, btn) {
+            recapPeriod = p;
+            document.querySelectorAll('.periodBtns button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('recapWeek').style.display = p === 'weekly' ? 'inline-block' : 'none';
+            document.getElementById('recapMonth').style.display = p === 'monthly' ? 'inline-block' : 'none';
+            drawRecap();
+        }
+        function updateRecapStatus(id, status) {
+            const list = getHistory().map(o => o.id === id ? { ...o, status } : o);
+            saveHistory(list);
+            drawRecap();
+        }
+        function getFilteredRecap() {
+            const list = getHistory();
+            const svc = document.getElementById('recapServiceFilter').value;
+            return list.filter(o => {
+                if (recapPeriod === 'weekly' && getIsoWeekKey(o.created_at) !== document.getElementById('recapWeek').value) return false;
+                if (recapPeriod === 'monthly') {
+                    const d = new Date(o.created_at);
+                    if (`${d.getFullYear()}-${pad2(d.getMonth() + 1)}` !== document.getElementById('recapMonth').value) return false;
+                }
+                if (svc !== 'all') {
+                    const kind = getOrderKind(o);
+                    if (kind !== svc && kind !== 'mixed') return false;
+                }
+                return true;
+            });
+        }
+        function drawRecap() {
+            const list = getFilteredRecap();
+            document.getElementById('recapCount').textContent = list.length;
+            document.getElementById('recapApps').textContent = list.filter(o => { const k = getOrderKind(o); return k === 'application' || k === 'mixed'; }).length + ' order';
+            document.getElementById('recapTasks').textContent = list.filter(o => { const k = getOrderKind(o); return k === 'task_service' || k === 'mixed'; }).length + ' order';
+            document.getElementById('recapSum').textContent = money(list.reduce((s, o) => s + Number(o.total_amount || 0), 0));
+            const tbody = document.getElementById('recapBody');
+            const empty = document.getElementById('recapEmpty');
+            if (!list.length) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            const statuses = ['Menunggu Konfirmasi', 'Menunggu Pembayaran', 'Sudah Dibayar', 'Sedang Diproses', 'Revisi', 'Selesai', 'Dibatalkan'];
+            tbody.innerHTML = list.map(o => {
+                const kind = getOrderKind(o);
+                const kindLabel = kind === 'application' ? 'Aplikasi Premium' : kind === 'task_service' ? 'Joki Tugas' : 'App + Joki';
+                const kindCls = kind === 'application' ? 'app' : kind === 'task_service' ? 'joki' : 'mix';
+                return `
+    <tr>
+      <td><b>${o.order_code}</b></td>
+      <td><span class="typeBadge ${kindCls}">${kindLabel}</span></td>
+      <td>${(o.items || []).map(x => `${x.name}${x.paket ? ` (${x.paket})` : ''}`).join(', ')}</td>
+      <td><b>${money(Number(o.total_amount || 0))}</b></td>
+      <td>${new Date(o.created_at).toLocaleString('id-ID')}</td>
+      <td><select onchange="updateRecapStatus(${o.id}, this.value)">${statuses.map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+    </tr>`;
+            }).join('');
+        }
+        function exportRecapPdf() {
+            const svc = document.getElementById('recapServiceFilter').value;
+            const svcLabel = svc === 'all' ? 'Semua Layanan' : svc === 'application' ? 'Aplikasi Premium' : 'Joki Tugas';
+            const label = recapPeriod === 'weekly'
+                ? `Rekap Mingguan (${document.getElementById('recapWeek').value})`
+                : recapPeriod === 'monthly'
+                    ? `Rekap Bulanan (${document.getElementById('recapMonth').value})`
+                    : 'Semua Periode';
+            document.getElementById('printPeriodInfo').textContent = `Periode: ${label} · Filter: ${svcLabel} · Dicetak pada ${new Date().toLocaleString('id-ID')}`;
+            window.print();
+        }
+        function exportRecapExcel() {
+            const list = getFilteredRecap();
+            const label = recapPeriod === 'weekly' ? document.getElementById('recapWeek').value : recapPeriod === 'monthly' ? document.getElementById('recapMonth').value : 'semua';
+            const rows = list.map(o => {
+                const kind = getOrderKind(o);
+                const kindText = kind === 'application' ? 'Aplikasi Premium' : kind === 'task_service' ? 'Joki Tugas' : 'Campuran (App + Joki)';
+                const itemList = (o.items || []).map(x => `${x.name}${x.paket ? ` (${x.paket})` : ''}`).join(', ');
+                return `<tr><td>${o.order_code}</td><td>${kindText}</td><td>${itemList}</td><td>${Number(o.total_amount || 0)}</td><td>${new Date(o.created_at).toLocaleString('id-ID')}</td><td>${o.status}</td></tr>`;
+            }).join('');
+            const html = `\uFEFF<html><head><meta charset="UTF-8"></head><body><h3>Laporan Rekap Pesanan - toko kecil nesha (${label})</h3><table border="1"><thead><tr><th>Kode Order</th><th>Jenis Layanan</th><th>Item &amp; Plan</th><th>Total Harga (Rp)</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+            const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rekap-toko-nesha-${recapPeriod}-${label}.xls`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        setView('home');
+        choose('all', null, true);
+        drawRecap();
+    </script>
+</body>
+
+</html>
