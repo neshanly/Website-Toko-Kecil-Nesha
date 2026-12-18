@@ -1694,6 +1694,119 @@
             box-shadow: 0 5px 0 var(--brown);
         }
 
+        .qrisOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 51, 42, 0.42);
+            backdrop-filter: blur(6px);
+            z-index: 50;
+            display: none;
+            place-items: center;
+            padding: 16px;
+        }
+        .qrisOverlay.open { display: grid; }
+        .qrisModal {
+            width: min(440px, 95vw);
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+            background: var(--surface);
+            border: 2px solid var(--brown);
+            border-radius: 28px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(74, 51, 42, 0.28), 0 6px 0 var(--brown);
+        }
+        .qrisHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .qrisHead h3 { margin: 0; font: 600 22px var(--font-display); color: var(--ink); }
+        .qrisAmountBox {
+            background: linear-gradient(135deg, rgba(255, 228, 155, 0.65), rgba(245, 184, 208, 0.42));
+            border: 1.5px solid var(--brown);
+            border-radius: 18px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+        }
+        .qrisAmountBox small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+        .qrisAmountBox b { display: block; font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+        .qrisImgWrap {
+            background: var(--bg);
+            border: 1.5px dashed rgba(167, 123, 104, 0.45);
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .qrisImgWrap img { width: 220px; max-width: 100%; height: auto; border-radius: 14px; display: block; margin: 0 auto; }
+        .qrisPlaceholder {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 2px solid var(--brown);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            color: var(--ink);
+        }
+        .qrisSuccessIcon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
+            border-radius: 999px;
+            background: #D8F5E5;
+            border: 2px solid #2E8B57;
+            color: #1E6B40;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            font-weight: 800;
+        }
+        .adminEditInput {
+            border: 1.5px solid rgba(167, 123, 104, 0.28);
+            border-radius: 10px;
+            padding: 6px 9px;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+            width: 135px;
+        }
+        .adminEditInput.num { width: 105px; }
+        .warrantyCell { display: flex; align-items: center; gap: 8px; }
+        .warrantyThumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1.5px solid var(--brown);
+            cursor: pointer;
+        }
+        .uploadBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1.5px solid var(--brown);
+            background: var(--yellow);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .uploadBtn input { display: none; }
+        .removeImgBtn {
+            border: 1px solid rgba(167, 123, 104, 0.35);
+            background: rgba(245, 184, 208, 0.45);
+            color: var(--ink);
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
         .adminLoginCard {
             max-width: 420px;
             margin: auto;
@@ -2157,7 +2270,7 @@
             </div>
             <div class="checkout">
                 <div class="total"><span>Total harga tetap</span><b id="total">Rp0</b></div>
-                <button type="button" onclick="checkout()">☏ Pesan via WhatsApp</button>
+                <button type="button" onclick="openQrisModal()">☏ Bayar via QRIS &amp; Pesan</button>
             </div>
             <small style="display:block;margin-top:10px;color:var(--muted)">* Harga layanan yang belum ditentukan akan
                 dikonfirmasi admin.</small>
@@ -2223,11 +2336,12 @@
                         <thead>
                             <tr>
                                 <th>Order</th>
+                                <th>Pelanggan</th>
                                 <th>Jenis</th>
                                 <th>Item &amp; Plan</th>
-                                <th>Total</th>
-                                <th>Tanggal</th>
+                                <th>Total (Rp)</th>
                                 <th>Status</th>
+                                <th>Bukti Garansi</th>
                             </tr>
                         </thead>
                         <tbody id="recapBody"></tbody>
@@ -2335,7 +2449,52 @@
         <small>© 2026 toko kecil nesha. Made with ♡</small>
     </footer>
 
+    <div id="qrisOverlay" class="qrisOverlay" onclick="if(event.target===this) closeQrisModal()">
+        <div class="qrisModal">
+            <div class="qrisHead">
+                <h3 id="qrisTitle">Pembayaran QRIS ♡</h3>
+                <button type="button" class="drawerClose" aria-label="Tutup" onclick="closeQrisModal()">✕</button>
+            </div>
+            <div id="qrisPayStep">
+                <div class="qrisAmountBox">
+                    <small id="qrisItemCount">Total yang harus dibayar</small>
+                    <b id="qrisTotalAmount">Rp0</b>
+                </div>
+                <div class="qrisImgWrap">
+                    <img id="qrisImage" src="public/images/qris-nesha.png" alt="QRIS Toko Kecil Nesha" onerror="this.style.display='none';document.getElementById('qrisFallback').style.display='flex';">
+                    <div id="qrisFallback" class="qrisPlaceholder" style="display:none">
+                        <span style="font-size:32px">📱</span>
+                        <b style="font-size:13px">QRIS Toko Kecil Nesha</b>
+                        <small style="font-size:11px;color:var(--muted)">Simpan gambar QRIS kamu di <code>public/images/qris-nesha.png</code> agar tampil di sini.</small>
+                    </div>
+                </div>
+                <p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 14px">
+                    Scan QRIS di atas sesuai nominal total, lalu klik tombol di bawah untuk langsung masuk ke chat WhatsApp admin beserta format pesananmu.
+                </p>
+                <button type="button" class="pdfBtn" style="width:100%;justify-content:center;padding:13px 18px" onclick="confirmPayment()">✓ Saya Sudah Bayar &amp; Lanjut ke WhatsApp</button>
+            </div>
+            <div id="qrisSuccessStep" style="display:none;padding:18px 8px">
+                <div class="qrisSuccessIcon">✓</div>
+                <h3 style="margin:0 0 8px;font-family:var(--font-display)">Berhasil Dibayar! ♡</h3>
+                <p id="qrisSuccessText" style="font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px"></p>
+                <button type="button" class="pdfBtn" onclick="closeQrisModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="warrantyOverlay" class="qrisOverlay" onclick="if(event.target===this) this.classList.remove('open')">
+        <div class="qrisModal">
+            <div class="qrisHead">
+                <h3>Bukti Garansi ♡</h3>
+                <button type="button" class="drawerClose" onclick="document.getElementById('warrantyOverlay').classList.remove('open')">✕</button>
+            </div>
+            <img id="warrantyPreviewImg" src="" alt="Preview bukti garansi" style="width:100%;border-radius:16px">
+        </div>
+    </div>
+
     <script>
+        // Masukkan nomor WhatsApp admin (contoh: "6281234567890") agar pesan otomatis langsung terisi di chat WhatsApp!
+        const ADMIN_WHATSAPP_NUMBER = "";
         const ADMIN_WHATSAPP_URL = "http://tiny.cc/contactnesha";
 
         // Atur masing-masing logo di sini: isi `logoUrl` dengan URL/path gambar (contoh: "./logos/netflix.png")
@@ -2652,14 +2811,27 @@
 
         function removeItem(i) { cart.splice(i, 1); drawCart(); }
         function toast(t) { let n = document.createElement('div'); n.className = 'notice'; n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 2200); }
-        function checkout() {
+        function openQrisModal() {
             if (!cart.length) { toast('Pilih produk atau layanan terlebih dahulu ♡'); return; }
+            const sum = cart.reduce((s, l) => s + (l.variant ? l.variant.price : 0), 0);
+            document.getElementById('qrisTitle').textContent = 'Pembayaran QRIS ♡';
+            document.getElementById('qrisItemCount').textContent = `Total yang harus dibayar (${cart.length} item)`;
+            document.getElementById('qrisTotalAmount').textContent = money(sum);
+            document.getElementById('qrisPayStep').style.display = 'block';
+            document.getElementById('qrisSuccessStep').style.display = 'none';
+            document.getElementById('qrisOverlay').classList.add('open');
+        }
+        function closeQrisModal() {
+            document.getElementById('qrisOverlay').classList.remove('open');
+        }
+        function confirmPayment() {
             const sum = cart.reduce((s, l) => s + (l.variant ? l.variant.price : 0), 0);
             const orderCode = 'NESHA-' + Date.now().toString().slice(-8);
             const history = getHistory();
             history.unshift({
                 id: Date.now(),
                 order_code: orderCode,
+                customer_name: 'Customer QRIS',
                 items: cart.map(l => ({
                     name: l.item.name,
                     type: l.item.type,
@@ -2667,19 +2839,33 @@
                     price: l.variant ? l.variant.price : null
                 })),
                 total_amount: sum,
-                status: 'Menunggu Konfirmasi',
+                status: 'Menunggu Proses Admin',
+                warranty_image: '',
                 created_at: new Date().toISOString()
             });
             saveHistory(history);
             drawRecap();
 
-            let detail = cart.map((l, i) => `${i + 1}. ${l.item.name}${l.variant ? ` (${l.variant.group} · ${l.variant.label})` : ''} — ${l.item.category} — ${l.variant ? money(l.variant.price) : `${l.item.priceLabel} (konfirmasi admin)`}`).join('\n');
-            let msg = `Halo kak! Saya ingin memesan di toko kecil nesha ♡\n\nNomor Order: ${orderCode}\n\nDETAIL PESANAN\n${detail}\n\nTotal harga tetap: ${money(sum)}${cart.some(l => !l.variant) ? '\n*Catatan: terdapat layanan yang menunggu konfirmasi admin.*' : ''}\n\nMohon info proses selanjutnya. Terima kasih!`;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(msg).catch(() => { });
-            }
-            window.open(ADMIN_WHATSAPP_URL, '_blank');
-            toast(`Order ${orderCode} terekap & disalin! Tinggal paste di WhatsApp ♡`);
+            document.getElementById('qrisTitle').textContent = 'Pembayaran Berhasil!';
+            document.getElementById('qrisPayStep').style.display = 'none';
+            document.getElementById('qrisSuccessStep').style.display = 'block';
+            document.getElementById('qrisSuccessText').innerHTML = `Pesanan <b>${orderCode}</b> sudah tercatat di rekap dan sedang mengarahkan ke WhatsApp admin dengan format pesanan otomatis.`;
+
+            let detail = cart.map((l, i) => `${i + 1}. ${l.item.name} (${l.variant ? `${l.variant.group} · ${l.variant.label}` : l.item.category}) — ${l.variant ? money(l.variant.price) : `${l.item.priceLabel} (konfirmasi admin)`}`).join('\n');
+            let msg = `Halo, admin nesha! ♡\nSaya sudah melakukan pembayaran via QRIS.\n\nNo. Order: ${orderCode}\nPemesanan:\n${detail}\n\nTotal Pembayaran: ${money(sum)}${cart.some(l => !l.variant) ? '\n*Catatan: terdapat layanan yang menunggu penawaran admin.*' : ''}\n\nMohon diproses ya kak, terima kasih!`;
+
+            setTimeout(() => {
+                if (ADMIN_WHATSAPP_NUMBER) {
+                    window.open('https://wa.me/' + ADMIN_WHATSAPP_NUMBER.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+                    toast(`Pembayaran ${orderCode} berhasil & dialihkan ke WhatsApp ♡`);
+                } else {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(msg).catch(() => { });
+                    }
+                    window.open(ADMIN_WHATSAPP_URL, '_blank');
+                    toast(`Pembayaran ${orderCode} berhasil & pesan disalin! Tinggal paste di WhatsApp ♡`);
+                }
+            }, 1000);
         }
 
         const ADMIN_USER = 'neshanly';
@@ -2753,10 +2939,33 @@
             document.getElementById('recapMonth').style.display = p === 'monthly' ? 'inline-block' : 'none';
             drawRecap();
         }
-        function updateRecapStatus(id, status) {
-            const list = getHistory().map(o => o.id === id ? { ...o, status } : o);
+        function updateRecapField(id, patch) {
+            const list = getHistory().map(o => o.id === id ? { ...o, ...patch } : o);
             saveHistory(list);
             drawRecap();
+        }
+        function uploadWarrantyPhoto(id, input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 720;
+                    const scale = Math.min(1, max / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    updateRecapField(id, { warranty_image: canvas.toDataURL('image/jpeg', 0.78) });
+                };
+                img.src = String(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+        function openWarrantyPreview(src) {
+            document.getElementById('warrantyPreviewImg').src = src;
+            document.getElementById('warrantyOverlay').classList.add('open');
         }
         function getFilteredRecap() {
             const list = getHistory();
@@ -2788,19 +2997,26 @@
                 return;
             }
             empty.style.display = 'none';
-            const statuses = ['Menunggu Konfirmasi', 'Menunggu Pembayaran', 'Sudah Dibayar', 'Sedang Diproses', 'Revisi', 'Selesai', 'Dibatalkan'];
+            const statuses = ['Sudah Lunas', 'Menunggu Proses Admin', 'Menunggu Konfirmasi', 'Menunggu Pembayaran', 'Sedang Diproses', 'Revisi', 'Selesai', 'Dibatalkan'];
             tbody.innerHTML = list.map(o => {
                 const kind = getOrderKind(o);
                 const kindLabel = kind === 'application' ? 'Aplikasi Premium' : kind === 'task_service' ? 'Joki Tugas' : 'App + Joki';
                 const kindCls = kind === 'application' ? 'app' : kind === 'task_service' ? 'joki' : 'mix';
+                const safeName = String(o.customer_name || 'Customer QRIS').replace(/"/g, '&quot;');
                 return `
     <tr>
-      <td><b>${o.order_code}</b></td>
+      <td><b>${o.order_code}</b><small style="display:block;color:var(--muted);margin-top:3px">${new Date(o.created_at).toLocaleString('id-ID')}</small></td>
+      <td><input class="adminEditInput" value="${safeName}" onchange="updateRecapField(${o.id}, { customer_name: this.value })"></td>
       <td><span class="typeBadge ${kindCls}">${kindLabel}</span></td>
       <td>${(o.items || []).map(x => `${x.name}${x.paket ? ` (${x.paket})` : ''}`).join(', ')}</td>
-      <td><b>${money(Number(o.total_amount || 0))}</b></td>
-      <td>${new Date(o.created_at).toLocaleString('id-ID')}</td>
-      <td><select onchange="updateRecapStatus(${o.id}, this.value)">${statuses.map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td><input type="number" class="adminEditInput num" value="${Number(o.total_amount || 0)}" onchange="updateRecapField(${o.id}, { total_amount: Number(this.value || 0) })"></td>
+      <td><select onchange="updateRecapField(${o.id}, { status: this.value })">${statuses.map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td>
+        <div class="warrantyCell">
+          ${o.warranty_image ? `<img src="${o.warranty_image}" class="warrantyThumb" alt="Bukti garansi" onclick="openWarrantyPreview('${o.warranty_image}')"><button type="button" class="removeImgBtn" onclick="updateRecapField(${o.id}, { warranty_image: '' })">✕</button>` : ''}
+          <label class="uploadBtn">📷 ${o.warranty_image ? 'Ganti' : 'Upload'}<input type="file" accept="image/*" onchange="uploadWarrantyPhoto(${o.id}, this)"></label>
+        </div>
+      </td>
     </tr>`;
             }).join('');
         }

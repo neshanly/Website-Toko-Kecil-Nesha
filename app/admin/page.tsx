@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { FileDown, FileSpreadsheet, Lock } from "lucide-react";
+import { FileDown, FileSpreadsheet, Lock, Upload } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const ADMIN_USER = "neshanly";
@@ -22,6 +22,8 @@ type Order = {
   items: OrderItem[];
   total_amount: number;
   status: string;
+  note?: string;
+  warranty_image?: string;
   created_at: string;
 };
 
@@ -58,8 +60,42 @@ function getOrderKind(o: Order): "application" | "task_service" | "mixed" {
   return hasTask ? "task_service" : "application";
 }
 
+function compressImage(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 720;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx?.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      img.onerror = reject;
+      img.src = String(reader.result);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 const money = (n: number) =>
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
+
+const STATUS_OPTIONS = [
+  "Sudah Lunas",
+  "Menunggu Proses Admin",
+  "Menunggu Konfirmasi",
+  "Menunggu Pembayaran",
+  "Sedang Diproses",
+  "Revisi",
+  "Selesai",
+  "Dibatalkan",
+];
 
 export default function Admin() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -71,12 +107,21 @@ export default function Admin() {
   const [serviceFilter, setServiceFilter] = useState<"all" | "application" | "task_service">("all");
   const [selectedWeek, setSelectedWeek] = useState(currentWeekValue);
   const [selectedMonth, setSelectedMonth] = useState(currentMonthValue);
+  const [previewImg, setPreviewImg] = useState<string | null>(null);
 
   function loadLocal(): Order[] {
     try {
       return JSON.parse(localStorage.getItem("nesha_order_history") || "[]") as Order[];
     } catch {
       return [];
+    }
+  }
+
+  function saveLocal(list: Order[]) {
+    try {
+      localStorage.setItem("nesha_order_history", JSON.stringify(list));
+    } catch {
+      setMsg("Penyimpanan browser penuh. Hapus gambar lama jika perlu.");
     }
   }
 
@@ -134,20 +179,31 @@ export default function Admin() {
     }
   }
 
-  async function update(id: number, status: string) {
+  async function updateOrder(id: number, patch: Partial<Order>) {
+    const updated = orders.map((o) => (o.id === id ? { ...o, ...patch } : o));
+    setOrders(updated);
     if (!supabase) {
-      const updated = orders.map((o) => (o.id === id ? { ...o, status } : o));
-      setOrders(updated);
-      try {
-        localStorage.setItem("nesha_order_history", JSON.stringify(updated));
-      } catch {
-        // ignore
-      }
+      saveLocal(updated);
       return;
     }
-    const { error } = await supabase.from("orders").update({ status }).eq("id", id);
-    if (error) setMsg(error.message);
-    else load();
+    const dbPatch: Record<string, unknown> = {};
+    if (patch.status !== undefined) dbPatch.status = patch.status;
+    if (patch.customer_name !== undefined) dbPatch.customer_name = patch.customer_name;
+    if (patch.total_amount !== undefined) dbPatch.total_amount = patch.total_amount;
+    if (Object.keys(dbPatch).length) {
+      const { error } = await supabase.from("orders").update(dbPatch).eq("id", id);
+      if (error) setMsg(error.message);
+    }
+  }
+
+  async function handleWarrantyUpload(id: number, file: File | undefined) {
+    if (!file) return;
+    try {
+      const dataUrl = await compressImage(file);
+      await updateOrder(id, { warranty_image: dataUrl });
+    } catch {
+      setMsg("Gagal memproses gambar bukti garansi.");
+    }
   }
 
   async function logout() {
@@ -193,10 +249,10 @@ export default function Admin() {
         const kind = getOrderKind(o);
         const kindText = kind === "application" ? "Aplikasi Premium" : kind === "task_service" ? "Joki Tugas" : "Campuran (App + Joki)";
         const itemList = (o.items || []).map((x) => `${x.name}${x.details?.paket ? ` (${x.details.paket})` : ""}`).join(", ");
-        return `<tr><td>${o.order_code}</td><td>${kindText}</td><td>${itemList}</td><td>${Number(o.total_amount || 0)}</td><td>${new Date(o.created_at).toLocaleString("id-ID")}</td><td>${o.status}</td></tr>`;
+        return `<tr><td>${o.order_code}</td><td>${o.customer_name}</td><td>${kindText}</td><td>${itemList}</td><td>${Number(o.total_amount || 0)}</td><td>${new Date(o.created_at).toLocaleString("id-ID")}</td><td>${o.status}</td><td>${o.warranty_image ? "Ada Bukti" : "Belum Ada"}</td></tr>`;
       })
       .join("");
-    const html = `\uFEFF<html><head><meta charset="UTF-8"></head><body><h3>Laporan Rekap Pesanan - toko kecil nesha (${periodLabel})</h3><table border="1"><thead><tr><th>Kode Order</th><th>Jenis Layanan</th><th>Item &amp; Plan</th><th>Total Harga (Rp)</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+    const html = `\uFEFF<html><head><meta charset="UTF-8"></head><body><h3>Laporan Rekap Pesanan - toko kecil nesha (${periodLabel})</h3><table border="1"><thead><tr><th>Kode Order</th><th>Pelanggan</th><th>Jenis Layanan</th><th>Item &amp; Plan</th><th>Total Harga (Rp)</th><th>Tanggal</th><th>Status</th><th>Bukti Garansi</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
     const blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -253,7 +309,7 @@ export default function Admin() {
         <span className="eyebrow noPrint">PRIVATE ADMIN RECAP</span>
         <h1 className="noPrint">Histori Rekap Pesanan ♡</h1>
         <p className="noPrint">
-          Otomatis tercatat setelah customer klik Pesan via WhatsApp. Terpisah antara Aplikasi Premium dan Joki Tugas.
+          Edit nama pelanggan, total harga, ubah status menjadi Sudah Lunas, dan unggah foto bukti garansi per pesanan.
         </p>
 
         <div className="recapControls">
@@ -308,7 +364,7 @@ export default function Admin() {
             <b>{taskCount} order</b>
           </div>
           <div>
-            <small>Total nominal tetap</small>
+            <small>Total nominal periode</small>
             <b>{money(filteredOrders.reduce((s, o) => s + Number(o.total_amount || 0), 0))}</b>
           </div>
         </div>
@@ -317,11 +373,12 @@ export default function Admin() {
             <thead>
               <tr>
                 <th>Order</th>
+                <th>Pelanggan</th>
                 <th>Jenis</th>
                 <th>Item &amp; Plan</th>
-                <th>Total</th>
-                <th>Tanggal</th>
+                <th>Total (Rp)</th>
                 <th>Status</th>
+                <th>Bukti Garansi</th>
               </tr>
             </thead>
             <tbody>
@@ -329,21 +386,69 @@ export default function Admin() {
                 const kind = getOrderKind(o);
                 return (
                   <tr key={o.id}>
-                    <td>{o.order_code}</td>
+                    <td>
+                      <b>{o.order_code}</b>
+                      <small>{new Date(o.created_at).toLocaleString("id-ID")}</small>
+                    </td>
+                    <td>
+                      <input
+                        className="adminEditInput"
+                        aria-label={`Nama pelanggan ${o.order_code}`}
+                        value={o.customer_name}
+                        onChange={(e) => updateOrder(o.id, { customer_name: e.target.value })}
+                      />
+                    </td>
                     <td>
                       <span className={`typeBadge ${kind === "application" ? "app" : kind === "task_service" ? "joki" : "mix"}`}>
                         {kind === "application" ? "Aplikasi Premium" : kind === "task_service" ? "Joki Tugas" : "App + Joki"}
                       </span>
                     </td>
                     <td>{(o.items || []).map((x) => `${x.name}${x.details?.paket ? ` (${x.details.paket})` : ""}`).join(", ")}</td>
-                    <td>{money(Number(o.total_amount || 0))}</td>
-                    <td>{new Date(o.created_at).toLocaleString("id-ID")}</td>
                     <td>
-                      <select value={o.status} onChange={(e) => update(o.id, e.target.value)}>
-                        {["Menunggu Konfirmasi", "Menunggu Pembayaran", "Sudah Dibayar", "Sedang Diproses", "Revisi", "Selesai", "Dibatalkan"].map((s) => (
+                      <input
+                        type="number"
+                        className="adminEditInput num"
+                        aria-label={`Total harga ${o.order_code}`}
+                        value={o.total_amount}
+                        onChange={(e) => updateOrder(o.id, { total_amount: Number(e.target.value || 0) })}
+                      />
+                    </td>
+                    <td>
+                      <select value={o.status} onChange={(e) => updateOrder(o.id, { status: e.target.value })}>
+                        {STATUS_OPTIONS.map((s) => (
                           <option key={s}>{s}</option>
                         ))}
                       </select>
+                    </td>
+                    <td>
+                      <div className="warrantyCell">
+                        {o.warranty_image && (
+                          <>
+                            <img
+                              src={o.warranty_image}
+                              alt={`Bukti garansi ${o.order_code}`}
+                              className="warrantyThumb"
+                              onClick={() => setPreviewImg(o.warranty_image || null)}
+                            />
+                            <button
+                              type="button"
+                              className="removeImgBtn"
+                              title="Hapus foto"
+                              onClick={() => updateOrder(o.id, { warranty_image: undefined })}
+                            >
+                              ✕
+                            </button>
+                          </>
+                        )}
+                        <label className="uploadBtn">
+                          <Upload size={12} /> {o.warranty_image ? "Ganti" : "Upload Foto"}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => handleWarrantyUpload(o.id, e.target.files?.[0])}
+                          />
+                        </label>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -354,6 +459,19 @@ export default function Admin() {
         </div>
         {msg && <p>{msg}</p>}
       </section>
+      {previewImg && (
+        <div className="qrisOverlay" onClick={() => setPreviewImg(null)}>
+          <div className="qrisModal" onClick={(e) => e.stopPropagation()}>
+            <div className="qrisHead">
+              <h3>Bukti Garansi ♡</h3>
+              <button type="button" className="drawerClose" onClick={() => setPreviewImg(null)}>
+                ✕
+              </button>
+            </div>
+            <img src={previewImg} alt="Preview bukti garansi" style={{ width: "100%", borderRadius: 16 }} />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

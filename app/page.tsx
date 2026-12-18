@@ -368,6 +368,10 @@ export default function Home() {
   const [selected, setSelected] = useState<Record<string, SelectedVariant>>({});
   const [detail] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
+  const [qrisOpen, setQrisOpen] = useState(false);
+  const [qrisPaid, setQrisPaid] = useState(false);
+  const [qrisImgError, setQrisImgError] = useState(false);
+  const [lastOrderCode, setLastOrderCode] = useState("");
 
   const categories = useMemo(
     () => ["Semua", ...Array.from(new Set(catalog.filter((x) => section === "all" || x.type === section).map((x) => x.category)))],
@@ -394,13 +398,21 @@ export default function Home() {
 
   const total = cart.reduce((s, l) => s + (l.selectedVariant?.price ?? l.item.price ?? 0), 0);
 
-  async function checkout() {
+  function openQrisModal() {
     if (!cart.length) {
       setNotice("Keranjang masih kosong.");
       setTimeout(() => setNotice(""), 2500);
       return;
     }
+    setQrisPaid(false);
+    setQrisOpen(true);
+  }
+
+  async function confirmPayment() {
     const orderId = "NESHA-" + Date.now().toString().slice(-8);
+    setLastOrderCode(orderId);
+    setQrisPaid(true);
+
     const lines = cart
       .map((l, i) => {
         const linePrice = l.selectedVariant?.price ?? l.item.price;
@@ -409,15 +421,15 @@ export default function Home() {
           .filter(([k]) => k.startsWith(l.item.id + "_"))
           .map(([, v]) => v)
           .join("; ");
-        return `${i + 1}. ${l.item.name} (${l.item.type === "application" ? "Aplikasi Premium" : "Joki Tugas"})\nKategori: ${l.item.category}\nDetail: ${
-          [paketText, extraDetail].filter(Boolean).join("; ") || "Akan dikonfirmasi"
-        }\nHarga: ${linePrice === null ? `${l.item.priceLabel} (konfirmasi admin)` : money(linePrice)}`;
+        return `${i + 1}. ${l.item.name} (${paketText || l.item.category}${extraDetail ? ` · ${extraDetail}` : ""}) — ${
+          linePrice === null ? `${l.item.priceLabel} (konfirmasi admin)` : money(linePrice)
+        }`;
       })
-      .join("\n\n");
+      .join("\n");
 
     const payload = {
       order_code: orderId,
-      customer_name: "Customer WhatsApp",
+      customer_name: "Customer QRIS",
       customer_phone: "-",
       items: cart.map((l) => ({
         id: l.item.id,
@@ -435,7 +447,7 @@ export default function Home() {
         price: l.selectedVariant?.price ?? l.item.price,
       })),
       total_amount: total,
-      status: "Menunggu Konfirmasi",
+      status: "Menunggu Proses Admin",
     };
 
     try {
@@ -451,24 +463,27 @@ export default function Home() {
     }
 
     const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
-    const msg = `Halo kak! Saya ingin memesan di toko kecil nesha ♡\n\nNomor Order: ${orderId}\n\nDETAIL PESANAN\n${lines}\n\nTotal harga tetap: ${money(total)}${
+    const msg = `Halo, admin nesha! ♡\nSaya sudah melakukan pembayaran via QRIS.\n\nNo. Order: ${orderId}\nPemesanan:\n${lines}\n\nTotal Pembayaran: ${money(total)}${
       cart.some((l) => (l.selectedVariant?.price ?? l.item.price) === null)
         ? "\n*Catatan: terdapat layanan yang menunggu penawaran admin.*"
         : ""
-    }\n\nMohon konfirmasi detail dan proses selanjutnya. Terima kasih ♡`;
-    if (wa) {
-      window.open(`https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank");
-      setNotice(`Order ${orderId} terekap ke histori & dialihkan ke WhatsApp ♡`);
-    } else {
-      try {
-        await navigator.clipboard.writeText(msg);
-        setNotice(`Order ${orderId} terekap & disalin! Tinggal paste di WhatsApp ♡`);
-      } catch {
-        setNotice(`Order ${orderId} terekap & membuka WhatsApp ♡`);
+    }\n\nMohon diproses ya kak, terima kasih!`;
+
+    setTimeout(async () => {
+      if (wa) {
+        window.open(`https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank");
+        setNotice(`Pembayaran ${orderId} berhasil & dialihkan ke WhatsApp ♡`);
+      } else {
+        try {
+          await navigator.clipboard.writeText(msg);
+          setNotice(`Pembayaran ${orderId} berhasil & pesan disalin! Tinggal paste di WhatsApp ♡`);
+        } catch {
+          setNotice(`Pembayaran ${orderId} berhasil! Membuka WhatsApp ♡`);
+        }
+        window.open("http://tiny.cc/contactnesha", "_blank");
       }
-      window.open("http://tiny.cc/contactnesha", "_blank");
-    }
-    setTimeout(() => setNotice(""), 3200);
+      setTimeout(() => setNotice(""), 3800);
+    }, 1100);
   }
 
   return (
@@ -930,7 +945,7 @@ export default function Home() {
           <aside className="checkout">
             <h3>Ringkasan pesanan</h3>
             <p className="muted" style={{ marginTop: 0 }}>
-              Klik tombol di bawah untuk langsung terhubung ke WhatsApp admin beserta detail pesananmu.
+              Klik tombol di bawah untuk memunculkan QRIS pembayaran, lalu otomatis terhubung ke WhatsApp admin.
             </p>
             <div className="total">
               <span>Total harga tetap ({cart.length} item)</span>
@@ -939,8 +954,8 @@ export default function Home() {
             {cart.some((x) => (x.selectedVariant?.price ?? x.item.price) === null) && (
               <small className="muted">* Harga layanan tertentu menunggu penawaran admin.</small>
             )}
-            <button className="checkoutBtn" onClick={checkout}>
-              <MessageCircle size={18} /> Pesan via WhatsApp
+            <button className="checkoutBtn" onClick={openQrisModal}>
+              <MessageCircle size={18} /> Bayar via QRIS &amp; Pesan
             </button>
           </aside>
         </div>
@@ -966,6 +981,56 @@ export default function Home() {
         </div>
         <small>© {new Date().getFullYear()} toko kecil nesha. Made with ♡</small>
       </footer>
+      {qrisOpen && (
+        <div className="qrisOverlay" onClick={() => !qrisPaid && setQrisOpen(false)}>
+          <div className="qrisModal" onClick={(e) => e.stopPropagation()}>
+            <div className="qrisHead">
+              <h3>{qrisPaid ? "Pembayaran Berhasil!" : "Pembayaran QRIS ♡"}</h3>
+              <button type="button" className="drawerClose" aria-label="Tutup" onClick={() => setQrisOpen(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            {!qrisPaid ? (
+              <>
+                <div className="qrisAmountBox">
+                  <small>Total yang harus dibayar ({cart.length} item)</small>
+                  <b>{money(total)}</b>
+                </div>
+                <div className="qrisImgWrap">
+                  {!qrisImgError ? (
+                    <img src="/images/qris-nesha.png" alt="QRIS Toko Kecil Nesha" onError={() => setQrisImgError(true)} />
+                  ) : (
+                    <div className="qrisPlaceholder">
+                      <span style={{ fontSize: 32 }}>📱</span>
+                      <b style={{ fontSize: 13 }}>QRIS Toko Kecil Nesha</b>
+                      <small style={{ fontSize: 11, color: "var(--muted)" }}>
+                        Simpan gambar QRIS kamu di <code>public/images/qris-nesha.png</code> agar muncul di sini.
+                      </small>
+                    </div>
+                  )}
+                </div>
+                <p className="muted" style={{ marginBottom: 14 }}>
+                  Scan QRIS di atas sesuai nominal total, lalu klik tombol di bawah untuk langsung masuk ke chat WhatsApp admin beserta format pesananmu.
+                </p>
+                <button type="button" className="checkoutBtn" style={{ marginTop: 0 }} onClick={confirmPayment}>
+                  ✓ Saya Sudah Bayar &amp; Lanjut ke WhatsApp
+                </button>
+              </>
+            ) : (
+              <div className="qrisSuccessBox">
+                <div className="qrisSuccessIcon">✓</div>
+                <h3 style={{ margin: "0 0 8px", fontFamily: "var(--font-display)" }}>Berhasil Dibayar! ♡</h3>
+                <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: "0 0 14px" }}>
+                  Pesanan <b>{lastOrderCode}</b> sudah tercatat di rekap dan sedang mengarahkan ke WhatsApp admin dengan format pesanan otomatis.
+                </p>
+                <button type="button" className="pdfBtn" onClick={() => setQrisOpen(false)}>
+                  Tutup
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       {notice && <div className="notice">{notice}</div>}
     </main>
   );
