@@ -945,7 +945,7 @@ export default function Home() {
           <aside className="checkout">
             <h3>Ringkasan pesanan</h3>
             <p className="muted" style={{ marginTop: 0 }}>
-              Klik tombol di bawah untuk memunculkan QRIS pembayaran, lalu otomatis terhubung ke WhatsApp admin.
+              Klik tombol di bawah untuk melanjutkan ke pembayaran QRIS sesuai total pesananmu.
             </p>
             <div className="total">
               <span>Total harga tetap ({cart.length} item)</span>
@@ -955,7 +955,7 @@ export default function Home() {
               <small className="muted">* Harga layanan tertentu menunggu penawaran admin.</small>
             )}
             <button className="checkoutBtn" onClick={openQrisModal}>
-              <MessageCircle size={18} /> Bayar via QRIS &amp; Pesan
+              Bayar
             </button>
           </aside>
         </div>
